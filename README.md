@@ -1,6 +1,6 @@
-# Flashcard — Quiz Application
+# LearnLoop — Flashcard Quiz Application
 
-A clean, responsive, student-focused Flashcard Quiz Web Application built with HTML5, CSS3, Vanilla JavaScript, and browser `LocalStorage`.
+A clean, responsive, student-focused Flashcard Quiz Web Application (**LearnLoop**) built with HTML5, CSS3, Vanilla JavaScript, and browser `LocalStorage`.
 
 ## Features
 

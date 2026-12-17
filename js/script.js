@@ -1,5 +1,5 @@
 /**
- * CodeAlpha Flashcard Quiz Application
+ * LearnLoop — Flashcard Quiz Application
  * Pure HTML5, CSS3, Vanilla JS + LocalStorage (Client-Side Sign In)
  */
 
@@ -385,8 +385,8 @@
       dom.btnOpenSignIn.hidden = false;
       dom.btnHeroSignIn.hidden = false;
       dom.userPill.hidden = true;
-      dom.heroAccountBadge.textContent = "Flashcard Quiz App";
-      dom.dashboardHeading.textContent = "Welcome to Flashcard";
+      dom.heroAccountBadge.textContent = "LearnLoop Quiz App";
+      dom.dashboardHeading.textContent = "Welcome to LearnLoop";
     }
   }
 
@@ -414,7 +414,7 @@
     dom.tabSignUp.setAttribute("aria-selected", String(isSignUp));
 
     dom.authNameGroup.hidden = !isSignUp;
-    dom.authModalTitle.textContent = isSignUp ? "Create Your Account" : "Sign In to Flashcard";
+    dom.authModalTitle.textContent = isSignUp ? "Create Your Account" : "Sign In to LearnLoop";
     dom.authModalSubtitle.textContent = isSignUp
       ? "Save a personal study deck and track progress across sessions."
       : "Access your personal deck and track your progress.";
@@ -528,7 +528,7 @@
   function handleDemoSignIn() {
     const demoUser = {
       name: "Alex Student",
-      email: "alex.student@flashcard.app",
+      email: "alex.student@learnloop.app",
     };
     completeSignIn(demoUser, "Signed in as Alex Student.");
   }
