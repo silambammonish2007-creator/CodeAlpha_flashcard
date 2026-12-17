@@ -1,59 +1,59 @@
 /* ==========================================================================
-   LearnLoop — Study & Quiz Application (Midnight Aurora Theme)
+   LearnLoop — Study & Quiz Application (White & Neutral Grey Theme)
    ========================================================================== */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --bg-page: #182235;
-  --bg-surface: #222f46;
-  --bg-subtle: #2b3b57;
-  --bg-navbar: rgba(24, 34, 53, 0.9);
-  --bg-answer-face: #1d354d;
-  --bg-footer: rgba(34, 47, 70, 0.78);
-  --bg-glow-1: rgba(34, 211, 238, 0.12);
-  --bg-glow-2: rgba(52, 211, 153, 0.09);
+  --bg-page: #f5f5f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #fafafa;
+  --bg-navbar: rgba(255, 255, 255, 0.92);
+  --bg-answer-face: #f4f4f5;
+  --bg-footer: rgba(255, 255, 255, 0.85);
+  --bg-glow-1: rgba(24, 24, 27, 0.03);
+  --bg-glow-2: rgba(113, 113, 122, 0.04);
 
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --text-on-primary: #06131f;
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --text-on-primary: #ffffff;
 
-  --primary: #22d3ee;
-  --primary-hover: #06b6d4;
-  --primary-soft: rgba(34, 211, 238, 0.15);
-  --primary-border: rgba(34, 211, 238, 0.36);
-  --primary-shadow: rgba(6, 182, 212, 0.28);
+  --primary: #27272a;
+  --primary-hover: #18181b;
+  --primary-soft: #f4f4f5;
+  --primary-border: #d4d4d8;
+  --primary-shadow: rgba(24, 24, 27, 0.16);
 
-  --emerald: #34d399;
-  --emerald-soft: rgba(52, 211, 153, 0.15);
-  --emerald-border: rgba(52, 211, 153, 0.36);
+  --emerald: #16a34a;
+  --emerald-soft: #f0fdf4;
+  --emerald-border: #bbf7d0;
 
-  --amber: #fbbf24;
-  --amber-soft: rgba(251, 191, 36, 0.15);
+  --amber: #d97706;
+  --amber-soft: #fffbeb;
 
-  --danger: #f87171;
-  --danger-hover: #ef4444;
-  --danger-soft: rgba(248, 113, 113, 0.16);
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-soft: #fef2f2;
 
-  --completion-bg: rgba(16, 185, 129, 0.14);
-  --completion-border: rgba(52, 211, 153, 0.4);
-  --completion-title: #6ee7b7;
-  --completion-text: #a7f3d0;
+  --completion-bg: #f0fdf4;
+  --completion-border: #bbf7d0;
+  --completion-title: #166534;
+  --completion-text: #15803d;
 
-  --deck-gradient: linear-gradient(145deg, #0891b2 0%, #0e7490 100%);
+  --deck-gradient: linear-gradient(145deg, #27272a 0%, #3f3f46 100%);
   --deck-text: #ffffff;
 
-  --border: rgba(203, 213, 225, 0.18);
-  --border-strong: rgba(203, 213, 225, 0.32);
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
 
-  --toast-bg: #1e293b;
-  --toast-text: #f8fafc;
+  --toast-bg: #18181b;
+  --toast-text: #ffffff;
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 14px 30px -8px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 10px 24px -6px rgba(0, 0, 0, 0.08), 0 4px 10px -4px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 20px 40px -12px rgba(0, 0, 0, 0.14);
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -663,7 +663,7 @@ textarea {
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary) 0%, #10b981 100%);
+  background: linear-gradient(90deg, #3f3f46 0%, #18181b 100%);
   border-radius: var(--radius-pill);
   transition: width 320ms cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -1226,8 +1226,8 @@ textarea {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background-color: rgba(2, 6, 23, 0.62);
-  backdrop-filter: blur(5px);
+  background-color: rgba(24, 24, 27, 0.45);
+  backdrop-filter: blur(4px);
 }
 
 .modal {

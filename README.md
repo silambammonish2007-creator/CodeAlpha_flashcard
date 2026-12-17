@@ -4,8 +4,8 @@ A clean, responsive, student-focused Study & Quiz Web Application (**LearnLoop**
 
 ## Features
 
-- **Midnight Aurora Design**
-  - Softer dark slate (`#182235`), elevated card (`#222f46`), cyan (`#22d3ee`), and emerald (`#34d399`) palette designed for comfortable, focused study sessions.
+- **White & Neutral Grey Design**
+  - Clean light grey (`#f5f5f5`), crisp white card (`#ffffff`), and graphite charcoal (`#27272a`) palette designed for distraction-free study sessions.
 - **Sign In & Personal Study Decks**
   - Client-side **Sign In** and **Create Account** modal with input validation, show/hide password toggle, **Demo Student** quick sign-in, and **Sign Out**.
   - Stores separate LearnLoops and learning progress per signed-in user in `LocalStorage` and personalizes the Dashboard greeting.
