@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcard — Smart Study &amp; Quiz App</title>
+  <meta name="description" content="Interactive Flashcard Quiz Application to create, manage, and master study cards with active recall." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="#dashboard" class="brand" id="brand-home-link" aria-label="Flashcard Home">
+        <img src="assets/logo.svg" alt="" class="brand__logo" width="34" height="34" />
+        <span class="brand__text">
+          <span class="brand__name">Flashcard</span>
+          <span class="brand__tag">Study Studio</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary Navigation">
+        <button type="button" class="nav__btn is-active" data-view="dashboard" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="nav__btn" data-view="learn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span>Learn</span>
+        </button>
+
+        <button type="button" class="nav__btn" data-view="manage">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
+          <span>Manage</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main container">
+    <!-- ==================== DASHBOARD VIEW ==================== -->
+    <section id="dashboard-section" class="view is-active" aria-labelledby="dashboard-heading">
+      <div class="hero-card">
+        <div class="hero-card__content">
+          <div class="hero-badge">
+            <img src="assets/logo.svg" alt="" width="20" height="20" />
+            <span>Flashcard Quiz App</span>
+          </div>
+          <h1 id="dashboard-heading" class="hero-card__title">
+            Welcome to Flashcard
+          </h1>
+          <p class="hero-card__desc">
+            Build your own study deck, practice active recall with smooth flip cards, and track every concept you master — all saved right in your browser.
+          </p>
+          <div class="hero-card__actions">
+            <button type="button" class="btn btn--primary btn--lg" id="btn-start-learning">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+              </svg>
+              <span>Start Learning</span>
+            </button>
+            <button type="button" class="btn btn--secondary btn--lg" id="btn-manage-cards">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <path d="M7 9h10"></path>
+                <path d="M7 13h6"></path>
+              </svg>
+              <span>Manage Flashcards</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-card__visual" aria-hidden="true">
+          <div class="mini-deck">
+            <div class="mini-deck__back"></div>
+            <div class="mini-deck__front">
+              <span class="mini-deck__pill">Active Recall</span>
+              <p class="mini-deck__q">What helps long-term memory stick best?</p>
+              <span class="mini-deck__hint">Testing yourself regularly</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistics Grid -->
+      <div class="stats-grid" aria-label="Learning Statistics">
+        <article class="stat-card">
+          <div class="stat-card__icon stat-card__icon--indigo" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="16" height="14" rx="2"></rect>
+              <path d="M6 2h14a2 2 0 0 1 2 2v12"></path>
+            </svg>
+          </div>
+          <div class="stat-card__body">
+            <span class="stat-card__label">Total Flashcards</span>
+            <strong class="stat-card__value" id="stat-total">0</strong>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-card__icon stat-card__icon--emerald" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <div class="stat-card__body">
+            <span class="stat-card__label">Cards Reviewed</span>
+            <strong class="stat-card__value" id="stat-reviewed">0</strong>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-card__icon stat-card__icon--amber" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div class="stat-card__body">
+            <span class="stat-card__label">Cards Remaining</span>
+            <strong class="stat-card__value" id="stat-remaining">0</strong>
+          </div>
+        </article>
+      </div>
+
+      <!-- Progress Indicator Card -->
+      <section class="progress-card" aria-labelledby="progress-heading">
+        <div class="progress-card__header">
+          <div>
+            <h2 id="progress-heading" class="progress-card__title">Learning Progress</h2>
+            <p class="progress-card__subtitle" id="progress-summary-text">0 of 0 cards reviewed</p>
+          </div>
+          <div class="progress-card__right">
+            <span class="progress-percent" id="stat-progress-percent">0%</span>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-reset-progress">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span>Reset Progress</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="dashboard-progress-bar">
+          <div class="progress-fill" id="dashboard-progress-fill" style="width: 0%;"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== LEARN VIEW ==================== -->
+    <section id="learn-section" class="view" aria-labelledby="learn-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h1 id="learn-heading" class="section-title">Flashcard Learning</h1>
+          <p class="section-subtitle">Read the question, recall the answer, then flip the card to check yourself.</p>
+        </div>
+
+        <div class="learn-toolbar" id="learn-toolbar">
+          <button type="button" class="btn btn--secondary btn--sm" id="btn-shuffle">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span>Shuffle</span>
+          </button>
+
+          <button type="button" class="btn btn--secondary btn--sm" id="btn-restart">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span>Restart</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Learn Stage (shown when cards exist) -->
+      <div id="learn-workspace">
+        <!-- Session Progress Strip -->
+        <div class="session-status">
+          <span class="session-counter" id="learn-card-counter">Card 1 of 1</span>
+          <div class="session-progress-inline">
+            <span id="learn-reviewed-label">0 / 0 reviewed</span>
+            <div class="mini-progress-track">
+              <div class="mini-progress-fill" id="learn-progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Completion Banner (visible once all cards are reviewed) -->
+        <div class="completion-banner" id="session-complete-banner" hidden role="status">
+          <div class="completion-banner__icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+              <path d="M4 22h16"></path>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+            </svg>
+          </div>
+          <div class="completion-banner__body">
+            <h2 class="completion-banner__title">Session Complete!</h2>
+            <p class="completion-banner__text" id="completion-message-text">
+              Great job! You have reviewed all flashcards in this deck.
+            </p>
+          </div>
+          <div class="completion-banner__actions">
+            <button type="button" class="btn btn--primary btn--sm" id="btn-complete-restart">Restart Session</button>
+            <button type="button" class="btn btn--secondary btn--sm" id="btn-complete-dashboard">Dashboard</button>
+          </div>
+        </div>
+
+        <!-- 3D Flip Flashcard -->
+        <div class="flashcard-stage">
+          <div class="flashcard-scene">
+            <div class="flashcard" id="flashcard-card" role="button" tabindex="0" aria-label="Interactive flashcard. Click or press Space to flip.">
+              <!-- Front Face -->
+              <div class="flashcard__face flashcard__face--front">
+                <div class="flashcard__top">
+                  <span class="card-pill card-pill--question">Question</span>
+                  <span class="card-status-badge" id="card-status-front">Unreviewed</span>
+                </div>
+                <div class="flashcard__content">
+                  <p class="flashcard__text" id="card-question-text"></p>
+                </div>
+                <div class="flashcard__bottom">
+                  <span class="flashcard__hint">Click card or press "Show Answer" to reveal</span>
+                </div>
+              </div>
+
+              <!-- Back Face -->
+              <div class="flashcard__face flashcard__face--back">
+                <div class="flashcard__top">
+                  <span class="card-pill card-pill--answer">Answer</span>
+                  <span class="card-status-badge is-reviewed">Reviewed</span>
+                </div>
+                <div class="flashcard__content">
+                  <p class="flashcard__text flashcard__text--answer" id="card-answer-text"></p>
+                </div>
+                <div class="flashcard__bottom">
+                  <span class="flashcard__hint">Use Previous or Next to continue studying</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="learn-controls">
+          <button type="button" class="btn btn--secondary" id="btn-prev">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Previous</span>
+          </button>
+
+          <button type="button" class="btn btn--primary btn--lg" id="btn-toggle-answer">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span id="btn-toggle-answer-label">Show Answer</span>
+          </button>
+
+          <button type="button" class="btn btn--secondary" id="btn-next">
+            <span>Next</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <p class="keyboard-hint">
+          Keyboard shortcuts: <kbd>Space</kbd> to flip &middot; <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> to navigate
+        </p>
+      </div>
+
+      <!-- Empty State for Learn View -->
+      <div class="empty-state" id="learn-empty-state" hidden>
+        <div class="empty-state__icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="16" height="14" rx="2"></rect>
+            <path d="M6 2h14a2 2 0 0 1 2 2v12"></path>
+          </svg>
+        </div>
+        <h2 class="empty-state__title">No flashcards to study yet</h2>
+        <p class="empty-state__desc">Add your own flashcards in the Manage section or load our starter sample deck to begin learning.</p>
+        <div class="empty-state__actions">
+          <button type="button" class="btn btn--primary" id="btn-learn-go-manage">Create Flashcards</button>
+          <button type="button" class="btn btn--secondary" id="btn-learn-load-samples">Load Sample Deck</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MANAGE VIEW ==================== -->
+    <section id="manage-section" class="view" aria-labelledby="manage-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h1 id="manage-heading" class="section-title">Manage Flashcards</h1>
+          <p class="section-subtitle">Create new study cards, search your deck, or edit and remove existing cards.</p>
+        </div>
+        <span class="deck-count-badge" id="manage-total-badge">0 cards</span>
+      </div>
+
+      <div class="manage-layout">
+        <!-- Add Flashcard Form Panel -->
+        <aside class="card-panel form-panel" aria-labelledby="add-form-heading">
+          <h2 id="add-form-heading" class="panel-title">Add New Flashcard</h2>
+          <form id="add-flashcard-form" class="flashcard-form" novalidate>
+            <div class="form-group">
+              <label for="add-question-input" class="form-label">Question</label>
+              <textarea
+                id="add-question-input"
+                class="form-textarea"
+                rows="3"
+                placeholder="e.g., What does HTML stand for?"
+                maxlength="400"
+              ></textarea>
+              <p class="form-error" id="add-question-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="add-answer-input" class="form-label">Answer</label>
+              <textarea
+                id="add-answer-input"
+                class="form-textarea"
+                rows="4"
+                placeholder="e.g., HyperText Markup Language — the standard markup language for web pages."
+                maxlength="600"
+              ></textarea>
+              <p class="form-error" id="add-answer-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary btn--full">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Save Flashcard</span>
+              </button>
+              <button type="button" class="btn btn--ghost" id="btn-clear-add-form">Clear</button>
+            </div>
+          </form>
+        </aside>
+
+        <!-- Search & Existing Flashcards Panel -->
+        <div class="card-panel list-panel">
+          <div class="list-panel__header">
+            <div class="search-box">
+              <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                class="search-box__input"
+                placeholder="Search flashcards by question or answer..."
+                aria-label="Search flashcards"
+              />
+              <button type="button" class="search-box__clear" id="btn-clear-search" aria-label="Clear search" hidden>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            <p class="list-count" id="manage-count-label">Showing 0 flashcards</p>
+          </div>
+
+          <!-- Flashcards Grid/List -->
+          <div class="flashcard-list" id="flashcards-list"></div>
+
+          <!-- Empty State (no cards in storage) -->
+          <div class="empty-state empty-state--compact" id="manage-empty-state" hidden>
+            <div class="empty-state__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <line x1="9" y1="15" x2="15" y2="15"></line>
+              </svg>
+            </div>
+            <h3 class="empty-state__title">No flashcards yet</h3>
+            <p class="empty-state__desc">Use the form to add your first flashcard, or load sample cards to explore.</p>
+            <button type="button" class="btn btn--secondary btn--sm" id="btn-manage-load-samples">Load Sample Cards</button>
+          </div>
+
+          <!-- Empty Search State -->
+          <div class="empty-state empty-state--compact" id="manage-search-empty" hidden>
+            <div class="empty-state__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <h3 class="empty-state__title">No matching flashcards</h3>
+            <p class="empty-state__desc">Try a different keyword or clear your search filter.</p>
+            <button type="button" class="btn btn--secondary btn--sm" id="btn-reset-search">Clear Search</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>Flashcard Quiz Application &middot; Built for focused student learning</span>
+      <span>Progress saved automatically in LocalStorage</span>
+    </div>
+  </footer>
+
+  <!-- Edit Flashcard Modal -->
+  <div class="modal-backdrop" id="edit-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+      <div class="modal__header">
+        <h2 id="edit-modal-title" class="modal__title">Edit Flashcard</h2>
+        <button type="button" class="icon-btn" id="btn-close-edit-modal" aria-label="Close edit modal">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="edit-flashcard-form" class="flashcard-form" novalidate>
+        <div class="form-group">
+          <label for="edit-question-input" class="form-label">Question</label>
+          <textarea id="edit-question-input" class="form-textarea" rows="3" maxlength="400"></textarea>
+          <p class="form-error" id="edit-question-error" role="alert" hidden></p>
+        </div>
+        <div class="form-group">
+          <label for="edit-answer-input" class="form-label">Answer</label>
+          <textarea id="edit-answer-input" class="form-textarea" rows="4" maxlength="600"></textarea>
+          <p class="form-error" id="edit-answer-error" role="alert" hidden></p>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--secondary" id="btn-cancel-edit">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (Delete / Reset Progress) -->
+  <div class="modal-backdrop" id="confirm-modal" hidden>
+    <div class="modal modal--sm" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+      <div class="modal__header">
+        <h2 id="confirm-modal-title" class="modal__title">Confirm Action</h2>
+        <button type="button" class="icon-btn" id="btn-close-confirm-modal" aria-label="Close confirmation modal">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <p class="modal__message" id="confirm-modal-message"></p>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--secondary" id="btn-confirm-cancel">Cancel</button>
+        <button type="button" class="btn btn--danger" id="btn-confirm-accept">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
