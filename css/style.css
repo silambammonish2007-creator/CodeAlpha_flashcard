@@ -1,61 +1,57 @@
 /* ==========================================================================
-   Flashcard Quiz Application — Warm Teal & Sunset Coral Theme
+   Flashcard Quiz Application — Stylesheet
    ========================================================================== */
 
 :root {
-  --bg-page: #fdf8f4;
+  --bg-page: #f4f6fb;
   --bg-surface: #ffffff;
-  --bg-subtle: #faf3ec;
-  --bg-navbar: rgba(253, 248, 244, 0.92);
-  --bg-answer-face: #f0fdfa;
-  --bg-footer: rgba(255, 255, 255, 0.8);
-  --bg-glow-1: rgba(15, 118, 110, 0.08);
-  --bg-glow-2: rgba(234, 88, 12, 0.08);
+  --bg-subtle: #f8fafc;
+  --bg-navbar: rgba(255, 255, 255, 0.9);
+  --bg-answer-face: #f5f7ff;
+  --bg-footer: rgba(255, 255, 255, 0.7);
+  --bg-glow-1: rgba(79, 70, 229, 0.06);
+  --bg-glow-2: rgba(5, 150, 105, 0.05);
 
-  --text-primary: #1c1917;
-  --text-secondary: #57534e;
-  --text-muted: #78716c;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
   --text-on-primary: #ffffff;
 
-  --primary: #0f766e;
-  --primary-hover: #115e59;
-  --primary-soft: #ccfbf1;
-  --primary-border: #99f6e4;
-  --primary-shadow: rgba(15, 118, 110, 0.24);
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: #eef2ff;
+  --primary-border: #c7d2fe;
+  --primary-shadow: rgba(79, 70, 229, 0.25);
 
-  --accent: #ea580c;
-  --accent-soft: #ffedd5;
-  --accent-border: #fed7aa;
-
-  --emerald: #15803d;
-  --emerald-soft: #dcfce7;
-  --emerald-border: #86efac;
+  --emerald: #059669;
+  --emerald-soft: #ecfdf5;
+  --emerald-border: #a7f3d0;
 
   --amber: #d97706;
-  --amber-soft: #fef3c7;
+  --amber-soft: #fffbeb;
 
   --danger: #dc2626;
   --danger-hover: #b91c1c;
-  --danger-soft: #fee2e2;
+  --danger-soft: #fef2f2;
 
-  --completion-bg: #f0fdf4;
-  --completion-border: #86efac;
-  --completion-title: #166534;
-  --completion-text: #15803d;
+  --completion-bg: #ecfdf5;
+  --completion-border: #a7f3d0;
+  --completion-title: #065f46;
+  --completion-text: #047857;
 
-  --deck-gradient: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #ea580c 100%);
+  --deck-gradient: linear-gradient(145deg, #4f46e5 0%, #4338ca 100%);
   --deck-text: #ffffff;
 
-  --border: #e7ddd3;
-  --border-strong: #d6c7b8;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
 
-  --toast-bg: #1c1917;
-  --toast-text: #fdf8f4;
+  --toast-bg: #0f172a;
+  --toast-text: #ffffff;
 
-  --shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.05);
-  --shadow-sm: 0 2px 10px rgba(28, 25, 23, 0.05), 0 1px 2px rgba(28, 25, 23, 0.04);
-  --shadow-md: 0 12px 28px -6px rgba(28, 25, 23, 0.1), 0 4px 10px -4px rgba(28, 25, 23, 0.05);
-  --shadow-lg: 0 22px 44px -12px rgba(28, 25, 23, 0.18);
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.14);
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -456,9 +452,9 @@ textarea {
   align-items: center;
   gap: 8px;
   padding: 6px 12px;
-  background-color: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid var(--accent-border);
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
   border-radius: var(--radius-pill);
   font-size: 0.8rem;
   font-weight: 600;
@@ -665,7 +661,7 @@ textarea {
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+  background: linear-gradient(90deg, var(--primary) 0%, #10b981 100%);
   border-radius: var(--radius-pill);
   transition: width 320ms cubic-bezier(0.4, 0, 0.2, 1);
 }

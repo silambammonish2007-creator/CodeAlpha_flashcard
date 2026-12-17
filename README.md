@@ -4,8 +4,6 @@ A clean, responsive, student-focused Flashcard Quiz Web Application built with H
 
 ## Features
 
-- **Warm Teal & Sunset Coral Design**
-  - Custom warm-linen (`#fdf8f4`), deep teal (`#0f766e`), and sunset coral (`#ea580c`) palette with high-contrast typography and responsive layouts for desktop, tablet, and mobile.
 - **Sign In & Personal Study Decks**
   - Client-side **Sign In** and **Create Account** modal with input validation, show/hide password toggle, **Demo Student** quick sign-in, and **Sign Out**.
   - Stores separate flashcards and learning progress per signed-in user in `LocalStorage` and personalizes the Dashboard greeting.
