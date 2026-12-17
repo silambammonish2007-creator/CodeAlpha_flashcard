@@ -1,6 +1,6 @@
 /**
  * CodeAlpha Flashcard Quiz Application
- * Pure HTML5, CSS3, Vanilla JS + LocalStorage
+ * Pure HTML5, CSS3, Vanilla JS + LocalStorage (Themes + Client-Side Sign In)
  */
 
 (function () {
@@ -10,6 +10,15 @@
     CARDS: "codealpha_flashcards_v1",
     REVIEWED: "codealpha_flashcards_reviewed_v1",
     INITIALIZED: "codealpha_flashcards_init_v1",
+    THEME: "codealpha_flashcards_theme_v1",
+    USERS: "codealpha_flashcards_users_v1",
+    SESSION: "codealpha_flashcards_session_v1",
+  };
+
+  const VALID_THEMES = {
+    midnight: "Midnight",
+    daylight: "Daylight",
+    forest: "Forest",
   };
 
   const SAMPLE_FLASHCARDS = [
@@ -56,17 +65,31 @@
     searchQuery: "",
     editingId: null,
     confirmAction: null,
+    theme: "midnight",
+    currentUser: null,
+    authMode: "signin",
   };
 
   // DOM References
   const dom = {
     navButtons: document.querySelectorAll(".nav__btn"),
     brandHomeLink: document.getElementById("brand-home-link"),
+    themeButtons: document.querySelectorAll(".theme-btn"),
     views: {
       dashboard: document.getElementById("dashboard-section"),
       learn: document.getElementById("learn-section"),
       manage: document.getElementById("manage-section"),
     },
+
+    // Auth Navbar & Hero
+    btnOpenSignIn: document.getElementById("btn-open-signin"),
+    btnHeroSignIn: document.getElementById("btn-hero-signin"),
+    userPill: document.getElementById("user-pill"),
+    userAvatar: document.getElementById("user-avatar"),
+    userDisplayName: document.getElementById("user-display-name"),
+    btnSignOut: document.getElementById("btn-signout"),
+    heroAccountBadge: document.getElementById("hero-account-badge"),
+    dashboardHeading: document.getElementById("dashboard-heading"),
 
     // Dashboard
     statTotal: document.getElementById("stat-total"),
@@ -121,6 +144,26 @@
     btnManageLoadSamples: document.getElementById("btn-manage-load-samples"),
     btnResetSearch: document.getElementById("btn-reset-search"),
 
+    // Auth Modal
+    authModal: document.getElementById("auth-modal"),
+    authModalTitle: document.getElementById("auth-modal-title"),
+    authModalSubtitle: document.getElementById("auth-modal-subtitle"),
+    btnCloseAuthModal: document.getElementById("btn-close-auth-modal"),
+    tabSignIn: document.getElementById("tab-signin"),
+    tabSignUp: document.getElementById("tab-signup"),
+    authForm: document.getElementById("auth-form"),
+    authNameGroup: document.getElementById("auth-name-group"),
+    authNameInput: document.getElementById("auth-name-input"),
+    authEmailInput: document.getElementById("auth-email-input"),
+    authPasswordInput: document.getElementById("auth-password-input"),
+    authNameError: document.getElementById("auth-name-error"),
+    authEmailError: document.getElementById("auth-email-error"),
+    authPasswordError: document.getElementById("auth-password-error"),
+    authFormError: document.getElementById("auth-form-error"),
+    btnTogglePassword: document.getElementById("btn-toggle-password"),
+    btnAuthSubmit: document.getElementById("btn-auth-submit"),
+    btnDemoSignIn: document.getElementById("btn-demo-signin"),
+
     // Edit Modal
     editModal: document.getElementById("edit-modal"),
     editForm: document.getElementById("edit-flashcard-form"),
@@ -144,7 +187,7 @@
   };
 
   /* ==========================================================================
-     Utilities & Storage
+     Utilities & Scoped Storage
      ========================================================================== */
 
   function generateId() {
@@ -165,10 +208,17 @@
     }));
   }
 
+  function scopedKey(baseKey) {
+    if (state.currentUser && state.currentUser.email) {
+      return `${baseKey}::${state.currentUser.email.toLowerCase()}`;
+    }
+    return baseKey;
+  }
+
   function saveCardsToStorage() {
     try {
-      localStorage.setItem(STORAGE_KEYS.CARDS, JSON.stringify(state.cards));
-      localStorage.setItem(STORAGE_KEYS.INITIALIZED, "true");
+      localStorage.setItem(scopedKey(STORAGE_KEYS.CARDS), JSON.stringify(state.cards));
+      localStorage.setItem(scopedKey(STORAGE_KEYS.INITIALIZED), "true");
     } catch (error) {
       showToast("Unable to save flashcards to LocalStorage.", "warning");
     }
@@ -177,7 +227,7 @@
   function saveReviewedToStorage() {
     try {
       localStorage.setItem(
-        STORAGE_KEYS.REVIEWED,
+        scopedKey(STORAGE_KEYS.REVIEWED),
         JSON.stringify(Array.from(state.reviewedIds))
       );
     } catch (error) {
@@ -185,10 +235,14 @@
     }
   }
 
-  function loadFromStorage() {
+  function loadDeckFromStorage() {
+    const initKey = scopedKey(STORAGE_KEYS.INITIALIZED);
+    const cardsKey = scopedKey(STORAGE_KEYS.CARDS);
+    const reviewedKey = scopedKey(STORAGE_KEYS.REVIEWED);
+
     let initialized = false;
     try {
-      initialized = localStorage.getItem(STORAGE_KEYS.INITIALIZED) === "true";
+      initialized = localStorage.getItem(initKey) === "true";
     } catch (error) {
       initialized = false;
     }
@@ -200,7 +254,7 @@
       saveReviewedToStorage();
     } else {
       try {
-        const rawCards = localStorage.getItem(STORAGE_KEYS.CARDS);
+        const rawCards = localStorage.getItem(cardsKey);
         const parsedCards = rawCards ? JSON.parse(rawCards) : [];
         if (Array.isArray(parsedCards)) {
           state.cards = parsedCards.filter(
@@ -220,7 +274,7 @@
       }
 
       try {
-        const rawReviewed = localStorage.getItem(STORAGE_KEYS.REVIEWED);
+        const rawReviewed = localStorage.getItem(reviewedKey);
         const parsedReviewed = rawReviewed ? JSON.parse(rawReviewed) : [];
         const validIds = new Set(state.cards.map((c) => c.id));
         if (Array.isArray(parsedReviewed)) {
@@ -238,6 +292,8 @@
     state.studyOrder = state.cards.map((c) => c.id);
     state.currentIndex = 0;
     state.isFlipped = false;
+    state.searchQuery = "";
+    if (dom.searchInput) dom.searchInput.value = "";
   }
 
   function getCardById(id) {
@@ -275,6 +331,267 @@
   }
 
   /* ==========================================================================
+     Theme Management
+     ========================================================================== */
+
+  function applyTheme(themeName, announce = false) {
+    const resolved = VALID_THEMES[themeName] ? themeName : "midnight";
+    state.theme = resolved;
+    document.documentElement.setAttribute("data-theme", resolved);
+
+    dom.themeButtons.forEach((btn) => {
+      const isSelected = btn.dataset.themeChoice === resolved;
+      btn.classList.toggle("is-active", isSelected);
+      btn.setAttribute("aria-pressed", String(isSelected));
+    });
+
+    try {
+      localStorage.setItem(STORAGE_KEYS.THEME, resolved);
+    } catch (error) {
+      // Ignore storage write error for theme
+    }
+
+    if (announce) {
+      showToast(`${VALID_THEMES[resolved]} theme applied.`, "info");
+    }
+  }
+
+  function loadSavedTheme() {
+    let saved = "midnight";
+    try {
+      const stored = localStorage.getItem(STORAGE_KEYS.THEME);
+      if (stored && VALID_THEMES[stored]) {
+        saved = stored;
+      }
+    } catch (error) {
+      saved = "midnight";
+    }
+    applyTheme(saved, false);
+  }
+
+  /* ==========================================================================
+     Client-Side Sign In / Account Management
+     ========================================================================== */
+
+  function getStoredUsers() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.USERS);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveStoredUsers(users) {
+    try {
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+    } catch (error) {
+      showToast("Unable to save account to LocalStorage.", "warning");
+    }
+  }
+
+  function loadSession() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.SESSION);
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && typeof parsed.email === "string" && typeof parsed.name === "string") {
+        state.currentUser = parsed;
+      } else {
+        state.currentUser = null;
+      }
+    } catch (error) {
+      state.currentUser = null;
+    }
+  }
+
+  function saveSession(user) {
+    state.currentUser = user;
+    try {
+      if (user) {
+        localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(user));
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.SESSION);
+      }
+    } catch (error) {
+      // Ignore session storage errors
+    }
+  }
+
+  function renderAuthUI() {
+    const user = state.currentUser;
+    if (user) {
+      const firstName = user.name.trim().split(/\s+/)[0] || user.name;
+      dom.btnOpenSignIn.hidden = true;
+      dom.btnHeroSignIn.hidden = true;
+      dom.userPill.hidden = false;
+      dom.userDisplayName.textContent = firstName;
+      dom.userAvatar.textContent = firstName.charAt(0).toUpperCase();
+      dom.heroAccountBadge.textContent = `Signed in · ${user.email}`;
+      dom.dashboardHeading.textContent = `Welcome back, ${firstName}!`;
+    } else {
+      dom.btnOpenSignIn.hidden = false;
+      dom.btnHeroSignIn.hidden = false;
+      dom.userPill.hidden = true;
+      dom.heroAccountBadge.textContent = "Flashcard Quiz App";
+      dom.dashboardHeading.textContent = "Welcome to Flashcard";
+    }
+  }
+
+  function clearAuthErrors() {
+    [
+      [dom.authNameInput, dom.authNameError],
+      [dom.authEmailInput, dom.authEmailError],
+      [dom.authPasswordInput, dom.authPasswordError],
+    ].forEach(([input, err]) => {
+      input.classList.remove("is-invalid");
+      err.textContent = "";
+      err.hidden = true;
+    });
+    dom.authFormError.textContent = "";
+    dom.authFormError.hidden = true;
+  }
+
+  function setAuthMode(mode) {
+    state.authMode = mode === "signup" ? "signup" : "signin";
+    const isSignUp = state.authMode === "signup";
+
+    dom.tabSignIn.classList.toggle("is-active", !isSignUp);
+    dom.tabSignIn.setAttribute("aria-selected", String(!isSignUp));
+    dom.tabSignUp.classList.toggle("is-active", isSignUp);
+    dom.tabSignUp.setAttribute("aria-selected", String(isSignUp));
+
+    dom.authNameGroup.hidden = !isSignUp;
+    dom.authModalTitle.textContent = isSignUp ? "Create Your Account" : "Sign In to Flashcard";
+    dom.authModalSubtitle.textContent = isSignUp
+      ? "Save a personal study deck and track progress across sessions."
+      : "Access your personal deck and track your progress.";
+    dom.btnAuthSubmit.textContent = isSignUp ? "Create Account" : "Sign In";
+    dom.authPasswordInput.setAttribute(
+      "autocomplete",
+      isSignUp ? "new-password" : "current-password"
+    );
+    clearAuthErrors();
+  }
+
+  function openAuthModal(mode = "signin") {
+    dom.authForm.reset();
+    dom.authPasswordInput.type = "password";
+    dom.btnTogglePassword.setAttribute("aria-label", "Show password");
+    setAuthMode(mode);
+    dom.authModal.hidden = false;
+    if (mode === "signup") {
+      dom.authNameInput.focus();
+    } else {
+      dom.authEmailInput.focus();
+    }
+  }
+
+  function closeAuthModal() {
+    dom.authModal.hidden = true;
+    clearAuthErrors();
+  }
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function completeSignIn(user, message) {
+    saveSession({ name: user.name, email: user.email });
+    closeAuthModal();
+    loadDeckFromStorage();
+    renderAuthUI();
+    renderDashboard();
+    renderManageView();
+    renderLearnView();
+    showToast(message, "success");
+  }
+
+  function handleAuthSubmit(event) {
+    event.preventDefault();
+    clearAuthErrors();
+
+    const isSignUp = state.authMode === "signup";
+    const name = dom.authNameInput.value.trim();
+    const email = dom.authEmailInput.value.trim().toLowerCase();
+    const password = dom.authPasswordInput.value;
+
+    let valid = true;
+
+    if (isSignUp && name.length < 2) {
+      dom.authNameInput.classList.add("is-invalid");
+      dom.authNameError.textContent = "Please enter your name (at least 2 characters).";
+      dom.authNameError.hidden = false;
+      valid = false;
+    }
+
+    if (!isValidEmail(email)) {
+      dom.authEmailInput.classList.add("is-invalid");
+      dom.authEmailError.textContent = "Please enter a valid email address.";
+      dom.authEmailError.hidden = false;
+      valid = false;
+    }
+
+    if (!password || (isSignUp && password.length < 6)) {
+      dom.authPasswordInput.classList.add("is-invalid");
+      dom.authPasswordError.textContent = isSignUp
+        ? "Password must be at least 6 characters."
+        : "Please enter your password.";
+      dom.authPasswordError.hidden = false;
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    const users = getStoredUsers();
+
+    if (isSignUp) {
+      const existing = users.find((u) => u.email.toLowerCase() === email);
+      if (existing) {
+        dom.authFormError.textContent =
+          "An account with this email already exists. Switch to Sign In.";
+        dom.authFormError.hidden = false;
+        return;
+      }
+
+      const newUser = { name, email, password };
+      users.push(newUser);
+      saveStoredUsers(users);
+      completeSignIn(newUser, `Account created! Welcome, ${name}.`);
+      return;
+    }
+
+    const matched = users.find(
+      (u) => u.email.toLowerCase() === email && u.password === password
+    );
+    if (!matched) {
+      dom.authFormError.textContent = "Invalid email or password. Try creating an account or Demo Sign In.";
+      dom.authFormError.hidden = false;
+      return;
+    }
+
+    completeSignIn(matched, `Signed in as ${matched.name}.`);
+  }
+
+  function handleDemoSignIn() {
+    const demoUser = {
+      name: "Alex Student",
+      email: "alex.student@flashcard.app",
+    };
+    completeSignIn(demoUser, "Signed in as Alex Student.");
+  }
+
+  function handleSignOut() {
+    saveSession(null);
+    loadDeckFromStorage();
+    renderAuthUI();
+    renderDashboard();
+    renderManageView();
+    renderLearnView();
+    showToast("Signed out. Switched to Guest deck.", "info");
+  }
+
+  /* ==========================================================================
      Navigation
      ========================================================================== */
 
@@ -299,8 +616,6 @@
     });
 
     if (viewName === "learn") {
-      // Hide answer on entering or changing cards if needed?
-      // Preserve current card index, ensure UI is freshly rendered
       renderLearnView();
     } else if (viewName === "manage") {
       renderManageView();
@@ -376,23 +691,19 @@
     dom.learnReviewedLabel.textContent = `${reviewedCount} / ${total} reviewed`;
     dom.learnProgressFill.style.width = `${progressPercent}%`;
 
-    // Populate front & back faces safely
     dom.cardQuestionText.textContent = currentCard.question;
     dom.cardAnswerText.textContent = currentCard.answer;
 
     dom.cardStatusFront.textContent = isCardReviewed ? "Reviewed" : "Unreviewed";
     dom.cardStatusFront.classList.toggle("is-reviewed", isCardReviewed);
 
-    // Flip state
     dom.flashcardCard.classList.toggle("is-flipped", state.isFlipped);
     dom.btnToggleAnswerLabel.textContent = state.isFlipped ? "Hide Answer" : "Show Answer";
 
-    // Navigation button states (strictly disabled at bounds)
     dom.btnPrev.disabled = state.currentIndex === 0;
     dom.btnNext.disabled = state.currentIndex === total - 1;
     dom.btnShuffle.disabled = total < 2;
 
-    // Completion message after all cards have been reviewed
     const allReviewed = total > 0 && reviewedCount === total;
     dom.sessionCompleteBanner.hidden = !allReviewed;
     if (allReviewed) {
@@ -827,6 +1138,29 @@
       switchView("dashboard");
     });
 
+    // Theme Switcher
+    dom.themeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.themeChoice, true));
+    });
+
+    // Auth Modal & Actions
+    dom.btnOpenSignIn.addEventListener("click", () => openAuthModal("signin"));
+    dom.btnHeroSignIn.addEventListener("click", () => openAuthModal("signin"));
+    dom.btnCloseAuthModal.addEventListener("click", closeAuthModal);
+    dom.authModal.addEventListener("click", (e) => {
+      if (e.target === dom.authModal) closeAuthModal();
+    });
+    dom.tabSignIn.addEventListener("click", () => setAuthMode("signin"));
+    dom.tabSignUp.addEventListener("click", () => setAuthMode("signup"));
+    dom.authForm.addEventListener("submit", handleAuthSubmit);
+    dom.btnDemoSignIn.addEventListener("click", handleDemoSignIn);
+    dom.btnSignOut.addEventListener("click", handleSignOut);
+    dom.btnTogglePassword.addEventListener("click", () => {
+      const show = dom.authPasswordInput.type === "password";
+      dom.authPasswordInput.type = show ? "text" : "password";
+      dom.btnTogglePassword.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+
     // Dashboard CTAs
     dom.btnStartLearning.addEventListener("click", () => switchView("learn"));
     dom.btnManageCards.addEventListener("click", () => switchView("manage"));
@@ -852,8 +1186,12 @@
     dom.btnLearnGoManage.addEventListener("click", () => switchView("manage"));
     dom.btnLearnLoadSamples.addEventListener("click", loadSampleCards);
 
-    // Global keyboard navigation in Learn view
+    // Global keyboard navigation
     document.addEventListener("keydown", (e) => {
+      if (!dom.authModal.hidden) {
+        if (e.key === "Escape") closeAuthModal();
+        return;
+      }
       if (!dom.editModal.hidden) {
         if (e.key === "Escape") closeEditModal();
         return;
@@ -873,7 +1211,11 @@
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
         goToNextCard();
-      } else if (e.key === " " && document.activeElement !== dom.flashcardCard && document.activeElement !== dom.btnToggleAnswer) {
+      } else if (
+        e.key === " " &&
+        document.activeElement !== dom.flashcardCard &&
+        document.activeElement !== dom.btnToggleAnswer
+      ) {
         e.preventDefault();
         toggleCardFlip();
       }
@@ -948,8 +1290,11 @@
      ========================================================================== */
 
   function init() {
-    loadFromStorage();
+    loadSavedTheme();
+    loadSession();
+    loadDeckFromStorage();
     bindEvents();
+    renderAuthUI();
     renderDashboard();
     renderManageView();
     renderLearnView();

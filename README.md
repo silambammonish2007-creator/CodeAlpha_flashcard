@@ -4,10 +4,14 @@ A clean, responsive, student-focused Flashcard Quiz Web Application built with H
 
 ## Features
 
+- **Multi-Theme Visual Identity**
+  - Defaults to the **Midnight Aurora** dark slate & cyan theme, with instant switching between **Midnight**, **Daylight**, and **Forest** themes saved in `LocalStorage`.
+- **Sign In & Personal Study Decks**
+  - Client-side **Sign In** and **Create Account** modal with input validation, show/hide password toggle, **Demo Student** quick sign-in, and **Sign Out**.
+  - Stores separate flashcards and learning progress per signed-in user in `LocalStorage` and personalizes the Dashboard greeting.
 - **Dashboard Overview**
   - Displays Total Flashcards, Cards Reviewed, Cards Remaining, and an animated Learning Progress bar.
   - Quick navigation to **Start Learning** or **Manage Flashcards**, plus a **Reset Progress** option.
-  - Statistics automatically stay in sync whenever cards are added, edited, deleted, or reviewed.
 - **Interactive Learning Mode**
   - Displays one flashcard at a time with a smooth 3D card-flip animation (`Show Answer` / `Hide Answer`).
   - Tracks current position (`Card X of Y`) and disables `Previous` on the first card and `Next` on the last card.
@@ -18,9 +22,6 @@ A clean, responsive, student-focused Flashcard Quiz Web Application built with H
   - Edit existing questions and answers via modal dialog.
   - Delete flashcards with a confirmation prompt.
   - Real-time search across questions and answers, plus friendly empty states.
-- **LocalStorage Persistence**
-  - Automatically saves flashcards and reviewed progress in the browser.
-  - Preloads a starter sample deck on first visit.
 
 ## Project Structure
 
@@ -39,4 +40,4 @@ CodeAlpha_flashcard/
 ## Running Locally
 
 1. Clone or open the `CodeAlpha_flashcard` folder.
-2. Open `index.html` directly in any modern web browser (or serve the folder with a static server such as VS Code Live Server or `python -m http.server`).
+2. Open `index.html` directly in any modern web browser (or serve the folder with a static server such as VS Code Live Server or `npx serve`).
