@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LearnLoop — Smart Study &amp; Quiz App</title>
-  <meta name="description" content="LearnLoop — Interactive Flashcard Quiz Application to create, manage, and master study cards with active recall." />
+  <meta name="description" content="LearnLoop — Interactive Quiz Application to create, manage, and master study cards with active recall." />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -103,7 +103,7 @@
                 <path d="M7 9h10"></path>
                 <path d="M7 13h6"></path>
               </svg>
-              <span>Manage Flashcards</span>
+              <span>Manage LearnLoops</span>
             </button>
             <button type="button" class="btn btn--ghost btn--lg" id="btn-hero-signin">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -137,7 +137,7 @@
             </svg>
           </div>
           <div class="stat-card__body">
-            <span class="stat-card__label">Total Flashcards</span>
+            <span class="stat-card__label">Total LearnLoops</span>
             <strong class="stat-card__value" id="stat-total">0</strong>
           </div>
         </article>
@@ -198,7 +198,7 @@
     <section id="learn-section" class="view" aria-labelledby="learn-heading" hidden>
       <div class="section-header">
         <div>
-          <h1 id="learn-heading" class="section-title">Flashcard Learning</h1>
+          <h1 id="learn-heading" class="section-title">LearnLoop Study</h1>
           <p class="section-subtitle">Read the question, recall the answer, then flip the card to check yourself.</p>
         </div>
 
@@ -252,7 +252,7 @@
           <div class="completion-banner__body">
             <h2 class="completion-banner__title">Session Complete!</h2>
             <p class="completion-banner__text" id="completion-message-text">
-              Great job! You have reviewed all flashcards in this deck.
+              Great job! You have reviewed all LearnLoops in this deck.
             </p>
           </div>
           <div class="completion-banner__actions">
@@ -261,10 +261,10 @@
           </div>
         </div>
 
-        <!-- 3D Flip Flashcard -->
+        <!-- 3D Flip Card -->
         <div class="flashcard-stage">
           <div class="flashcard-scene">
-            <div class="flashcard" id="flashcard-card" role="button" tabindex="0" aria-label="Interactive flashcard. Click or press Space to flip.">
+            <div class="flashcard" id="flashcard-card" role="button" tabindex="0" aria-label="Interactive LearnLoop card. Click or press Space to flip.">
               <!-- Front Face -->
               <div class="flashcard__face flashcard__face--front">
                 <div class="flashcard__top">
@@ -334,10 +334,10 @@
             <path d="M6 2h14a2 2 0 0 1 2 2v12"></path>
           </svg>
         </div>
-        <h2 class="empty-state__title">No flashcards to study yet</h2>
-        <p class="empty-state__desc">Add your own flashcards in the Manage section or load our starter sample deck to begin learning.</p>
+        <h2 class="empty-state__title">No LearnLoops to study yet</h2>
+        <p class="empty-state__desc">Add your own LearnLoops in the Manage section or load our starter sample deck to begin learning.</p>
         <div class="empty-state__actions">
-          <button type="button" class="btn btn--primary" id="btn-learn-go-manage">Create Flashcards</button>
+          <button type="button" class="btn btn--primary" id="btn-learn-go-manage">Create LearnLoops</button>
           <button type="button" class="btn btn--secondary" id="btn-learn-load-samples">Load Sample Deck</button>
         </div>
       </div>
@@ -347,16 +347,16 @@
     <section id="manage-section" class="view" aria-labelledby="manage-heading" hidden>
       <div class="section-header">
         <div>
-          <h1 id="manage-heading" class="section-title">Manage Flashcards</h1>
+          <h1 id="manage-heading" class="section-title">Manage LearnLoops</h1>
           <p class="section-subtitle">Create new study cards, search your deck, or edit and remove existing cards.</p>
         </div>
         <span class="deck-count-badge" id="manage-total-badge">0 cards</span>
       </div>
 
       <div class="manage-layout">
-        <!-- Add Flashcard Form Panel -->
+        <!-- Add LearnLoop Form Panel -->
         <aside class="card-panel form-panel" aria-labelledby="add-form-heading">
-          <h2 id="add-form-heading" class="panel-title">Add New Flashcard</h2>
+          <h2 id="add-form-heading" class="panel-title">Add New LearnLoop</h2>
           <form id="add-flashcard-form" class="flashcard-form" novalidate>
             <div class="form-group">
               <label for="add-question-input" class="form-label">Question</label>
@@ -388,14 +388,14 @@
                   <line x1="12" y1="5" x2="12" y2="19"></line>
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                 </svg>
-                <span>Save Flashcard</span>
+                <span>Save LearnLoop</span>
               </button>
               <button type="button" class="btn btn--ghost" id="btn-clear-add-form">Clear</button>
             </div>
           </form>
         </aside>
 
-        <!-- Search & Existing Flashcards Panel -->
+        <!-- Search & Existing LearnLoops Panel -->
         <div class="card-panel list-panel">
           <div class="list-panel__header">
             <div class="search-box">
@@ -407,8 +407,8 @@
                 type="search"
                 id="search-input"
                 class="search-box__input"
-                placeholder="Search flashcards by question or answer..."
-                aria-label="Search flashcards"
+                placeholder="Search LearnLoops by question or answer..."
+                aria-label="Search LearnLoops"
               />
               <button type="button" class="search-box__clear" id="btn-clear-search" aria-label="Clear search" hidden>
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -417,10 +417,10 @@
                 </svg>
               </button>
             </div>
-            <p class="list-count" id="manage-count-label">Showing 0 flashcards</p>
+            <p class="list-count" id="manage-count-label">Showing 0 LearnLoops</p>
           </div>
 
-          <!-- Flashcards Grid/List -->
+          <!-- LearnLoops Grid/List -->
           <div class="flashcard-list" id="flashcards-list"></div>
 
           <!-- Empty State (no cards in storage) -->
@@ -433,8 +433,8 @@
                 <line x1="9" y1="15" x2="15" y2="15"></line>
               </svg>
             </div>
-            <h3 class="empty-state__title">No flashcards yet</h3>
-            <p class="empty-state__desc">Use the form to add your first flashcard, or load sample cards to explore.</p>
+            <h3 class="empty-state__title">No LearnLoops yet</h3>
+            <p class="empty-state__desc">Use the form to add your first LearnLoop, or load sample cards to explore.</p>
             <button type="button" class="btn btn--secondary btn--sm" id="btn-manage-load-samples">Load Sample Cards</button>
           </div>
 
@@ -446,7 +446,7 @@
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
             </div>
-            <h3 class="empty-state__title">No matching flashcards</h3>
+            <h3 class="empty-state__title">No matching LearnLoops</h3>
             <p class="empty-state__desc">Try a different keyword or clear your search filter.</p>
             <button type="button" class="btn btn--secondary btn--sm" id="btn-reset-search">Clear Search</button>
           </div>
@@ -457,7 +457,7 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <span>LearnLoop Flashcard Quiz Application &middot; Built for focused student learning</span>
+      <span>LearnLoop Quiz Application &middot; Built for focused student learning</span>
       <span>Progress &amp; profile saved automatically in LocalStorage</span>
     </div>
   </footer>
@@ -527,11 +527,11 @@
     </div>
   </div>
 
-  <!-- Edit Flashcard Modal -->
+  <!-- Edit LearnLoop Modal -->
   <div class="modal-backdrop" id="edit-modal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
       <div class="modal__header">
-        <h2 id="edit-modal-title" class="modal__title">Edit Flashcard</h2>
+        <h2 id="edit-modal-title" class="modal__title">Edit LearnLoop</h2>
         <button type="button" class="icon-btn" id="btn-close-edit-modal" aria-label="Close edit modal">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>

@@ -1,6 +1,6 @@
-# LearnLoop — Flashcard Quiz Application
+# LearnLoop — Smart Study & Quiz Application
 
-A clean, responsive, student-focused Flashcard Quiz Web Application (**LearnLoop**) built with HTML5, CSS3, Vanilla JavaScript, and browser `LocalStorage`.
+A clean, responsive, student-focused Study & Quiz Web Application (**LearnLoop**) built with HTML5, CSS3, Vanilla JavaScript, and browser `LocalStorage`.
 
 ## Features
 
@@ -8,19 +8,19 @@ A clean, responsive, student-focused Flashcard Quiz Web Application (**LearnLoop
   - Sleek dark slate (`#0b1120`), elevated card (`#111c33`), cyan (`#22d3ee`), and emerald (`#34d399`) palette designed for focused study sessions.
 - **Sign In & Personal Study Decks**
   - Client-side **Sign In** and **Create Account** modal with input validation, show/hide password toggle, **Demo Student** quick sign-in, and **Sign Out**.
-  - Stores separate flashcards and learning progress per signed-in user in `LocalStorage` and personalizes the Dashboard greeting.
+  - Stores separate LearnLoops and learning progress per signed-in user in `LocalStorage` and personalizes the Dashboard greeting.
 - **Dashboard Overview**
-  - Displays Total Flashcards, Cards Reviewed, Cards Remaining, and an animated Learning Progress bar.
-  - Quick navigation to **Start Learning** or **Manage Flashcards**, plus a **Reset Progress** option.
+  - Displays Total LearnLoops, Cards Reviewed, Cards Remaining, and an animated Learning Progress bar.
+  - Quick navigation to **Start Learning** or **Manage LearnLoops**, plus a **Reset Progress** option.
 - **Interactive Learning Mode**
-  - Displays one flashcard at a time with a smooth 3D card-flip animation (`Show Answer` / `Hide Answer`).
+  - Displays one LearnLoop card at a time with a smooth 3D card-flip animation (`Show Answer` / `Hide Answer`).
   - Tracks current position (`Card X of Y`) and disables `Previous` on the first card and `Next` on the last card.
   - Automatically hides the answer when moving to another card.
   - Includes **Shuffle**, **Restart**, keyboard shortcuts (`Space` to flip, `←`/`→` to navigate), and a completion banner once all cards are reviewed.
-- **Flashcard Management**
-  - Add new flashcards with empty-field validation.
+- **LearnLoop Management**
+  - Add new LearnLoops with empty-field validation.
   - Edit existing questions and answers via modal dialog.
-  - Delete flashcards with a confirmation prompt.
+  - Delete LearnLoops with a confirmation prompt.
   - Real-time search across questions and answers, plus friendly empty states.
 
 ## Project Structure

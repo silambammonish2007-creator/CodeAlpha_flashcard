@@ -1,5 +1,5 @@
 /**
- * LearnLoop — Flashcard Quiz Application
+ * LearnLoop — Study & Quiz Application
  * Pure HTML5, CSS3, Vanilla JS + LocalStorage (Client-Side Sign In)
  */
 
@@ -211,7 +211,7 @@
       localStorage.setItem(scopedKey(STORAGE_KEYS.CARDS), JSON.stringify(state.cards));
       localStorage.setItem(scopedKey(STORAGE_KEYS.INITIALIZED), "true");
     } catch (error) {
-      showToast("Unable to save flashcards to LocalStorage.", "warning");
+      showToast("Unable to save LearnLoops to LocalStorage.", "warning");
     }
   }
 
@@ -593,7 +593,7 @@
     dom.statProgressPercent.textContent = `${percent}%`;
     dom.progressSummaryText.textContent =
       total === 0
-        ? "No flashcards in your deck yet"
+        ? "No LearnLoops in your deck yet"
         : `${reviewed} of ${total} ${total === 1 ? "card" : "cards"} reviewed`;
 
     dom.dashboardProgressFill.style.width = `${percent}%`;
@@ -660,7 +660,7 @@
     dom.sessionCompleteBanner.hidden = !allReviewed;
     if (allReviewed) {
       dom.completionMessageText.textContent = `Great job! You have reviewed all ${total} ${
-        total === 1 ? "flashcard" : "flashcards"
+        total === 1 ? "LearnLoop" : "LearnLoops"
       } in this deck.`;
     }
   }
@@ -707,7 +707,7 @@
     state.currentIndex = 0;
     state.isFlipped = false;
     renderLearnView();
-    showToast("Flashcards shuffled.", "info");
+    showToast("LearnLoops shuffled.", "info");
   }
 
   function restartSession() {
@@ -763,7 +763,7 @@
     dom.flashcardsList.innerHTML = "";
 
     if (total === 0) {
-      dom.manageCountLabel.textContent = "Showing 0 flashcards";
+      dom.manageCountLabel.textContent = "Showing 0 LearnLoops";
       dom.manageEmptyState.hidden = false;
       dom.manageSearchEmpty.hidden = true;
       return;
@@ -772,15 +772,15 @@
     dom.manageEmptyState.hidden = true;
 
     if (filteredCards.length === 0) {
-      dom.manageCountLabel.textContent = `Showing 0 of ${total} flashcards`;
+      dom.manageCountLabel.textContent = `Showing 0 of ${total} LearnLoops`;
       dom.manageSearchEmpty.hidden = false;
       return;
     }
 
     dom.manageSearchEmpty.hidden = true;
     dom.manageCountLabel.textContent = query
-      ? `Showing ${filteredCards.length} of ${total} ${total === 1 ? "flashcard" : "flashcards"}`
-      : `Showing ${total} ${total === 1 ? "flashcard" : "flashcards"}`;
+      ? `Showing ${filteredCards.length} of ${total} ${total === 1 ? "LearnLoop" : "LearnLoops"}`
+      : `Showing ${total} ${total === 1 ? "LearnLoop" : "LearnLoops"}`;
 
     const fragment = document.createDocumentFragment();
 
@@ -812,8 +812,8 @@
       const editBtn = document.createElement("button");
       editBtn.type = "button";
       editBtn.className = "icon-btn";
-      editBtn.setAttribute("aria-label", `Edit flashcard ${index + 1}`);
-      editBtn.title = "Edit flashcard";
+      editBtn.setAttribute("aria-label", `Edit LearnLoop ${index + 1}`);
+      editBtn.title = "Edit LearnLoop";
       editBtn.appendChild(
         createSvgIcon([
           { tag: "path", attrs: { d: "M12 20h9" } },
@@ -825,8 +825,8 @@
       const deleteBtn = document.createElement("button");
       deleteBtn.type = "button";
       deleteBtn.className = "icon-btn icon-btn--danger";
-      deleteBtn.setAttribute("aria-label", `Delete flashcard ${index + 1}`);
-      deleteBtn.title = "Delete flashcard";
+      deleteBtn.setAttribute("aria-label", `Delete LearnLoop ${index + 1}`);
+      deleteBtn.title = "Delete LearnLoop";
       deleteBtn.appendChild(
         createSvgIcon([
           { tag: "polyline", attrs: { points: "3 6 5 6 21 6" } },
@@ -932,7 +932,7 @@
 
     renderDashboard();
     renderManageView();
-    showToast("Flashcard added successfully.", "success");
+    showToast("LearnLoop added successfully.", "success");
   }
 
   function openEditModal(cardId) {
@@ -987,7 +987,7 @@
     if (state.activeView === "learn") {
       renderLearnView();
     }
-    showToast("Flashcard updated.", "success");
+    showToast("LearnLoop updated.", "success");
   }
 
   function openConfirmModal({ title, message, confirmLabel, onConfirm }) {
@@ -1012,7 +1012,7 @@
       card.question.length > 80 ? card.question.slice(0, 77) + "..." : card.question;
 
     openConfirmModal({
-      title: "Delete Flashcard?",
+      title: "Delete LearnLoop?",
       message: `Are you sure you want to delete "${snippet}"? This action cannot be undone.`,
       confirmLabel: "Delete",
       onConfirm: () => {
@@ -1032,7 +1032,7 @@
         if (state.activeView === "learn") {
           renderLearnView();
         }
-        showToast("Flashcard deleted.", "info");
+        showToast("LearnLoop deleted.", "info");
       },
     });
   }
@@ -1043,7 +1043,7 @@
     openConfirmModal({
       title: "Reset Learning Progress?",
       message:
-        "This will mark all flashcards as unreviewed and reset your progress counter to 0%. Your flashcards will remain saved.",
+        "This will mark all LearnLoops as unreviewed and reset your progress counter to 0%. Your LearnLoops will remain saved.",
       confirmLabel: "Reset Progress",
       onConfirm: () => {
         state.reviewedIds.clear();
@@ -1072,7 +1072,7 @@
     renderDashboard();
     renderManageView();
     renderLearnView();
-    showToast("Sample flashcards loaded.", "success");
+    showToast("Sample LearnLoops loaded.", "success");
   }
 
   /* ==========================================================================
