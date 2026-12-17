@@ -1,6 +1,6 @@
 /**
  * CodeAlpha Flashcard Quiz Application
- * Pure HTML5, CSS3, Vanilla JS + LocalStorage (Themes + Client-Side Sign In)
+ * Pure HTML5, CSS3, Vanilla JS + LocalStorage (Client-Side Sign In)
  */
 
 (function () {
@@ -10,15 +10,8 @@
     CARDS: "codealpha_flashcards_v1",
     REVIEWED: "codealpha_flashcards_reviewed_v1",
     INITIALIZED: "codealpha_flashcards_init_v1",
-    THEME: "codealpha_flashcards_theme_v1",
     USERS: "codealpha_flashcards_users_v1",
     SESSION: "codealpha_flashcards_session_v1",
-  };
-
-  const VALID_THEMES = {
-    midnight: "Midnight",
-    daylight: "Daylight",
-    forest: "Forest",
   };
 
   const SAMPLE_FLASHCARDS = [
@@ -65,7 +58,6 @@
     searchQuery: "",
     editingId: null,
     confirmAction: null,
-    theme: "midnight",
     currentUser: null,
     authMode: "signin",
   };
@@ -74,7 +66,6 @@
   const dom = {
     navButtons: document.querySelectorAll(".nav__btn"),
     brandHomeLink: document.getElementById("brand-home-link"),
-    themeButtons: document.querySelectorAll(".theme-btn"),
     views: {
       dashboard: document.getElementById("dashboard-section"),
       learn: document.getElementById("learn-section"),
@@ -328,45 +319,6 @@
         toast.remove();
       }, 200);
     }, 2800);
-  }
-
-  /* ==========================================================================
-     Theme Management
-     ========================================================================== */
-
-  function applyTheme(themeName, announce = false) {
-    const resolved = VALID_THEMES[themeName] ? themeName : "midnight";
-    state.theme = resolved;
-    document.documentElement.setAttribute("data-theme", resolved);
-
-    dom.themeButtons.forEach((btn) => {
-      const isSelected = btn.dataset.themeChoice === resolved;
-      btn.classList.toggle("is-active", isSelected);
-      btn.setAttribute("aria-pressed", String(isSelected));
-    });
-
-    try {
-      localStorage.setItem(STORAGE_KEYS.THEME, resolved);
-    } catch (error) {
-      // Ignore storage write error for theme
-    }
-
-    if (announce) {
-      showToast(`${VALID_THEMES[resolved]} theme applied.`, "info");
-    }
-  }
-
-  function loadSavedTheme() {
-    let saved = "midnight";
-    try {
-      const stored = localStorage.getItem(STORAGE_KEYS.THEME);
-      if (stored && VALID_THEMES[stored]) {
-        saved = stored;
-      }
-    } catch (error) {
-      saved = "midnight";
-    }
-    applyTheme(saved, false);
   }
 
   /* ==========================================================================
@@ -1138,11 +1090,6 @@
       switchView("dashboard");
     });
 
-    // Theme Switcher
-    dom.themeButtons.forEach((btn) => {
-      btn.addEventListener("click", () => applyTheme(btn.dataset.themeChoice, true));
-    });
-
     // Auth Modal & Actions
     dom.btnOpenSignIn.addEventListener("click", () => openAuthModal("signin"));
     dom.btnHeroSignIn.addEventListener("click", () => openAuthModal("signin"));
@@ -1290,7 +1237,6 @@
      ========================================================================== */
 
   function init() {
-    loadSavedTheme();
     loadSession();
     loadDeckFromStorage();
     bindEvents();

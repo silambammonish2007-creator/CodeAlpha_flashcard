@@ -1,60 +1,61 @@
 /* ==========================================================================
-   Flashcard Quiz Application — Multi-Theme & Auth Stylesheet
+   Flashcard Quiz Application — Warm Teal & Sunset Coral Theme
    ========================================================================== */
 
-:root,
-[data-theme="midnight"] {
-  color-scheme: dark;
+:root {
+  --bg-page: #fdf8f4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #faf3ec;
+  --bg-navbar: rgba(253, 248, 244, 0.92);
+  --bg-answer-face: #f0fdfa;
+  --bg-footer: rgba(255, 255, 255, 0.8);
+  --bg-glow-1: rgba(15, 118, 110, 0.08);
+  --bg-glow-2: rgba(234, 88, 12, 0.08);
 
-  --bg-page: #0b1120;
-  --bg-surface: #111c33;
-  --bg-subtle: #162442;
-  --bg-navbar: rgba(11, 17, 32, 0.88);
-  --bg-answer-face: #13283d;
-  --bg-footer: rgba(17, 28, 51, 0.72);
-  --bg-glow-1: rgba(6, 182, 212, 0.14);
-  --bg-glow-2: rgba(16, 185, 129, 0.1);
+  --text-primary: #1c1917;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --text-on-primary: #ffffff;
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --text-on-primary: #06131f;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-soft: #ccfbf1;
+  --primary-border: #99f6e4;
+  --primary-shadow: rgba(15, 118, 110, 0.24);
 
-  --primary: #22d3ee;
-  --primary-hover: #06b6d4;
-  --primary-soft: rgba(34, 211, 238, 0.14);
-  --primary-border: rgba(34, 211, 238, 0.34);
-  --primary-shadow: rgba(6, 182, 212, 0.28);
+  --accent: #ea580c;
+  --accent-soft: #ffedd5;
+  --accent-border: #fed7aa;
 
-  --emerald: #34d399;
-  --emerald-soft: rgba(52, 211, 153, 0.14);
-  --emerald-border: rgba(52, 211, 153, 0.35);
+  --emerald: #15803d;
+  --emerald-soft: #dcfce7;
+  --emerald-border: #86efac;
 
-  --amber: #fbbf24;
-  --amber-soft: rgba(251, 191, 36, 0.14);
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
 
-  --danger: #f87171;
-  --danger-hover: #ef4444;
-  --danger-soft: rgba(248, 113, 113, 0.16);
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-soft: #fee2e2;
 
-  --completion-bg: rgba(16, 185, 129, 0.12);
-  --completion-border: rgba(52, 211, 153, 0.38);
-  --completion-title: #6ee7b7;
-  --completion-text: #a7f3d0;
+  --completion-bg: #f0fdf4;
+  --completion-border: #86efac;
+  --completion-title: #166534;
+  --completion-text: #15803d;
 
-  --deck-gradient: linear-gradient(145deg, #0891b2 0%, #0e7490 100%);
+  --deck-gradient: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #ea580c 100%);
   --deck-text: #ffffff;
 
-  --border: rgba(148, 163, 184, 0.18);
-  --border-strong: rgba(148, 163, 184, 0.32);
+  --border: #e7ddd3;
+  --border-strong: #d6c7b8;
 
-  --toast-bg: #1e293b;
-  --toast-text: #f8fafc;
+  --toast-bg: #1c1917;
+  --toast-text: #fdf8f4;
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 14px 30px -8px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+  --shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.05);
+  --shadow-sm: 0 2px 10px rgba(28, 25, 23, 0.05), 0 1px 2px rgba(28, 25, 23, 0.04);
+  --shadow-md: 0 12px 28px -6px rgba(28, 25, 23, 0.1), 0 4px 10px -4px rgba(28, 25, 23, 0.05);
+  --shadow-lg: 0 22px 44px -12px rgba(28, 25, 23, 0.18);
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -65,114 +66,6 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-[data-theme="daylight"] {
-  color-scheme: light;
-
-  --bg-page: #f3f6fb;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f8fafc;
-  --bg-navbar: rgba(255, 255, 255, 0.92);
-  --bg-answer-face: #eff6ff;
-  --bg-footer: rgba(255, 255, 255, 0.78);
-  --bg-glow-1: rgba(37, 99, 235, 0.07);
-  --bg-glow-2: rgba(5, 150, 105, 0.06);
-
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --text-on-primary: #ffffff;
-
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-soft: #eff6ff;
-  --primary-border: #bfdbfe;
-  --primary-shadow: rgba(37, 99, 235, 0.25);
-
-  --emerald: #059669;
-  --emerald-soft: #ecfdf5;
-  --emerald-border: #a7f3d0;
-
-  --amber: #d97706;
-  --amber-soft: #fffbeb;
-
-  --danger: #dc2626;
-  --danger-hover: #b91c1c;
-  --danger-soft: #fef2f2;
-
-  --completion-bg: #ecfdf5;
-  --completion-border: #a7f3d0;
-  --completion-title: #065f46;
-  --completion-text: #047857;
-
-  --deck-gradient: linear-gradient(145deg, #2563eb 0%, #1d4ed8 100%);
-  --deck-text: #ffffff;
-
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-
-  --toast-bg: #0f172a;
-  --toast-text: #ffffff;
-
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.16);
-}
-
-[data-theme="forest"] {
-  color-scheme: light;
-
-  --bg-page: #f1f7f4;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f6faf8;
-  --bg-navbar: rgba(255, 255, 255, 0.92);
-  --bg-answer-face: #ecfdf5;
-  --bg-footer: rgba(255, 255, 255, 0.78);
-  --bg-glow-1: rgba(5, 150, 105, 0.09);
-  --bg-glow-2: rgba(13, 148, 136, 0.07);
-
-  --text-primary: #0f241c;
-  --text-secondary: #3b574c;
-  --text-muted: #5f7a6f;
-  --text-on-primary: #ffffff;
-
-  --primary: #059669;
-  --primary-hover: #047857;
-  --primary-soft: #d1fae5;
-  --primary-border: #a7f3d0;
-  --primary-shadow: rgba(5, 150, 105, 0.25);
-
-  --emerald: #0d9488;
-  --emerald-soft: #f0fdfa;
-  --emerald-border: #99f6e4;
-
-  --amber: #d97706;
-  --amber-soft: #fffbeb;
-
-  --danger: #dc2626;
-  --danger-hover: #b91c1c;
-  --danger-soft: #fef2f2;
-
-  --completion-bg: #ecfdf5;
-  --completion-border: #6ee7b7;
-  --completion-title: #065f46;
-  --completion-text: #047857;
-
-  --deck-gradient: linear-gradient(145deg, #059669 0%, #0f766e 100%);
-  --deck-text: #ffffff;
-
-  --border: #d7e6de;
-  --border-strong: #b9d2c5;
-
-  --toast-bg: #0f241c;
-  --toast-text: #ffffff;
-
-  --shadow-xs: 0 1px 2px rgba(15, 36, 28, 0.05);
-  --shadow-sm: 0 2px 8px rgba(15, 36, 28, 0.05), 0 1px 2px rgba(15, 36, 28, 0.04);
-  --shadow-md: 0 10px 25px -5px rgba(15, 36, 28, 0.09), 0 4px 10px -4px rgba(15, 36, 28, 0.04);
-  --shadow-lg: 0 20px 40px -12px rgba(15, 36, 28, 0.16);
 }
 
 /* Reset & Base */
@@ -326,45 +219,6 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-}
-
-/* Theme Switcher */
-.theme-switcher {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-}
-
-.theme-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border: none;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
-}
-
-.theme-btn .icon {
-  width: 15px;
-  height: 15px;
-}
-
-.theme-btn:hover {
-  color: var(--text-primary);
-}
-
-.theme-btn.is-active {
-  background-color: var(--primary);
-  color: var(--text-on-primary);
 }
 
 /* Signed-in User Pill */
@@ -602,9 +456,9 @@ textarea {
   align-items: center;
   gap: 8px;
   padding: 6px 12px;
-  background-color: var(--primary-soft);
-  color: var(--primary);
-  border: 1px solid var(--primary-border);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
   border-radius: var(--radius-pill);
   font-size: 0.8rem;
   font-weight: 600;
@@ -811,7 +665,7 @@ textarea {
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary) 0%, var(--emerald) 100%);
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
   border-radius: var(--radius-pill);
   transition: width 320ms cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -1641,7 +1495,7 @@ textarea {
 
   .navbar__actions {
     width: 100%;
-    justify-content: space-between;
+    justify-content: center;
   }
 
   .main {
