@@ -768,17 +768,17 @@ textarea {
   flex-wrap: wrap;
 }
 
-/* 3D Flashcard Flip */
-.flashcard-stage {
+/* 3D LearnLoop Card Flip */
+.learnloop-stage {
   max-width: 720px;
   margin: 0 auto;
 }
 
-.flashcard-scene {
+.learnloop-scene {
   perspective: 1400px;
 }
 
-.flashcard {
+.learnloop-card {
   position: relative;
   width: 100%;
   min-height: 330px;
@@ -788,11 +788,11 @@ textarea {
   border-radius: var(--radius-xl);
 }
 
-.flashcard.is-flipped {
+.learnloop-card.is-flipped {
   transform: rotateY(180deg);
 }
 
-.flashcard__face {
+.learnloop-card__face {
   position: absolute;
   inset: 0;
   display: flex;
@@ -807,13 +807,13 @@ textarea {
   -webkit-backface-visibility: hidden;
 }
 
-.flashcard__face--back {
+.learnloop-card__face--back {
   transform: rotateY(180deg);
   background-color: var(--bg-answer-face);
   border-color: var(--primary-border);
 }
 
-.flashcard__top {
+.learnloop-card__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -855,7 +855,7 @@ textarea {
   color: var(--emerald);
 }
 
-.flashcard__content {
+.learnloop-card__content {
   flex: 1;
   display: flex;
   align-items: center;
@@ -865,7 +865,7 @@ textarea {
   text-align: center;
 }
 
-.flashcard__text {
+.learnloop-card__text {
   font-size: clamp(1.15rem, 2.2vw, 1.48rem);
   font-weight: 600;
   color: var(--text-primary);
@@ -874,18 +874,18 @@ textarea {
   word-break: break-word;
 }
 
-.flashcard__text--answer {
+.learnloop-card__text--answer {
   font-weight: 500;
   color: var(--text-primary);
 }
 
-.flashcard__bottom {
+.learnloop-card__bottom {
   text-align: center;
   padding-top: 12px;
   border-top: 1px solid var(--border);
 }
 
-.flashcard__hint {
+.learnloop-card__hint {
   font-size: 0.82rem;
   color: var(--text-muted);
 }
@@ -960,7 +960,7 @@ textarea {
   margin-bottom: 18px;
 }
 
-.flashcard-form {
+.learnloop-form {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -1088,7 +1088,7 @@ textarea {
   color: var(--text-muted);
 }
 
-.flashcard-list {
+.learnloop-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -1505,11 +1505,11 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  .flashcard {
+  .learnloop-card {
     min-height: 290px;
   }
 
-  .flashcard__face {
+  .learnloop-card__face {
     padding: 20px;
   }
 
@@ -1536,7 +1536,7 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flashcard,
+  .learnloop-card,
   .progress-fill,
   .mini-progress-fill,
   .view,

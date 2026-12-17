@@ -262,34 +262,34 @@
         </div>
 
         <!-- 3D Flip Card -->
-        <div class="flashcard-stage">
-          <div class="flashcard-scene">
-            <div class="flashcard" id="flashcard-card" role="button" tabindex="0" aria-label="Interactive LearnLoop card. Click or press Space to flip.">
+        <div class="learnloop-stage">
+          <div class="learnloop-scene">
+            <div class="learnloop-card" id="learnloop-card" role="button" tabindex="0" aria-label="Interactive LearnLoop card. Click or press Space to flip.">
               <!-- Front Face -->
-              <div class="flashcard__face flashcard__face--front">
-                <div class="flashcard__top">
+              <div class="learnloop-card__face learnloop-card__face--front">
+                <div class="learnloop-card__top">
                   <span class="card-pill card-pill--question">Question</span>
                   <span class="card-status-badge" id="card-status-front">Unreviewed</span>
                 </div>
-                <div class="flashcard__content">
-                  <p class="flashcard__text" id="card-question-text"></p>
+                <div class="learnloop-card__content">
+                  <p class="learnloop-card__text" id="card-question-text"></p>
                 </div>
-                <div class="flashcard__bottom">
-                  <span class="flashcard__hint">Click card or press "Show Answer" to reveal</span>
+                <div class="learnloop-card__bottom">
+                  <span class="learnloop-card__hint">Click card or press "Show Answer" to reveal</span>
                 </div>
               </div>
 
               <!-- Back Face -->
-              <div class="flashcard__face flashcard__face--back">
-                <div class="flashcard__top">
+              <div class="learnloop-card__face learnloop-card__face--back">
+                <div class="learnloop-card__top">
                   <span class="card-pill card-pill--answer">Answer</span>
                   <span class="card-status-badge is-reviewed">Reviewed</span>
                 </div>
-                <div class="flashcard__content">
-                  <p class="flashcard__text flashcard__text--answer" id="card-answer-text"></p>
+                <div class="learnloop-card__content">
+                  <p class="learnloop-card__text learnloop-card__text--answer" id="card-answer-text"></p>
                 </div>
-                <div class="flashcard__bottom">
-                  <span class="flashcard__hint">Use Previous or Next to continue studying</span>
+                <div class="learnloop-card__bottom">
+                  <span class="learnloop-card__hint">Use Previous or Next to continue studying</span>
                 </div>
               </div>
             </div>
@@ -357,7 +357,7 @@
         <!-- Add LearnLoop Form Panel -->
         <aside class="card-panel form-panel" aria-labelledby="add-form-heading">
           <h2 id="add-form-heading" class="panel-title">Add New LearnLoop</h2>
-          <form id="add-flashcard-form" class="flashcard-form" novalidate>
+          <form id="add-learnloop-form" class="learnloop-form" novalidate>
             <div class="form-group">
               <label for="add-question-input" class="form-label">Question</label>
               <textarea
@@ -421,7 +421,7 @@
           </div>
 
           <!-- LearnLoops Grid/List -->
-          <div class="flashcard-list" id="flashcards-list"></div>
+          <div class="learnloop-list" id="learnloops-list"></div>
 
           <!-- Empty State (no cards in storage) -->
           <div class="empty-state empty-state--compact" id="manage-empty-state" hidden>
@@ -483,7 +483,7 @@
         <button type="button" class="auth-tab" id="tab-signup" role="tab" aria-selected="false">Create Account</button>
       </div>
 
-      <form id="auth-form" class="flashcard-form" novalidate>
+      <form id="auth-form" class="learnloop-form" novalidate>
         <div class="form-group" id="auth-name-group" hidden>
           <label for="auth-name-input" class="form-label">Full Name</label>
           <input type="text" id="auth-name-input" class="form-input" placeholder="e.g., Alex Morgan" autocomplete="name" maxlength="60" />
@@ -539,7 +539,7 @@
           </svg>
         </button>
       </div>
-      <form id="edit-flashcard-form" class="flashcard-form" novalidate>
+      <form id="edit-learnloop-form" class="learnloop-form" novalidate>
         <div class="form-group">
           <label for="edit-question-input" class="form-label">Question</label>
           <textarea id="edit-question-input" class="form-textarea" rows="3" maxlength="400"></textarea>

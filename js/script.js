@@ -7,14 +7,14 @@
   "use strict";
 
   const STORAGE_KEYS = {
-    CARDS: "codealpha_flashcards_v1",
-    REVIEWED: "codealpha_flashcards_reviewed_v1",
-    INITIALIZED: "codealpha_flashcards_init_v1",
-    USERS: "codealpha_flashcards_users_v1",
-    SESSION: "codealpha_flashcards_session_v1",
+    CARDS: "learnloop_cards_v1",
+    REVIEWED: "learnloop_reviewed_v1",
+    INITIALIZED: "learnloop_init_v1",
+    USERS: "learnloop_users_v1",
+    SESSION: "learnloop_session_v1",
   };
 
-  const SAMPLE_FLASHCARDS = [
+  const SAMPLE_LEARNLOOPS = [
     {
       question: "What does semantic HTML mean, and why is it important?",
       answer:
@@ -103,7 +103,7 @@
     learnProgressFill: document.getElementById("learn-progress-fill"),
     sessionCompleteBanner: document.getElementById("session-complete-banner"),
     completionMessageText: document.getElementById("completion-message-text"),
-    flashcardCard: document.getElementById("flashcard-card"),
+    learnloopCard: document.getElementById("learnloop-card"),
     cardQuestionText: document.getElementById("card-question-text"),
     cardAnswerText: document.getElementById("card-answer-text"),
     cardStatusFront: document.getElementById("card-status-front"),
@@ -120,7 +120,7 @@
 
     // Manage
     manageTotalBadge: document.getElementById("manage-total-badge"),
-    addForm: document.getElementById("add-flashcard-form"),
+    addForm: document.getElementById("add-learnloop-form"),
     addQuestionInput: document.getElementById("add-question-input"),
     addAnswerInput: document.getElementById("add-answer-input"),
     addQuestionError: document.getElementById("add-question-error"),
@@ -129,7 +129,7 @@
     searchInput: document.getElementById("search-input"),
     btnClearSearch: document.getElementById("btn-clear-search"),
     manageCountLabel: document.getElementById("manage-count-label"),
-    flashcardsList: document.getElementById("flashcards-list"),
+    learnloopsList: document.getElementById("learnloops-list"),
     manageEmptyState: document.getElementById("manage-empty-state"),
     manageSearchEmpty: document.getElementById("manage-search-empty"),
     btnManageLoadSamples: document.getElementById("btn-manage-load-samples"),
@@ -157,7 +157,7 @@
 
     // Edit Modal
     editModal: document.getElementById("edit-modal"),
-    editForm: document.getElementById("edit-flashcard-form"),
+    editForm: document.getElementById("edit-learnloop-form"),
     editQuestionInput: document.getElementById("edit-question-input"),
     editAnswerInput: document.getElementById("edit-answer-input"),
     editQuestionError: document.getElementById("edit-question-error"),
@@ -190,7 +190,7 @@
 
   function createSampleRecords() {
     const now = Date.now();
-    return SAMPLE_FLASHCARDS.map((item, idx) => ({
+    return SAMPLE_LEARNLOOPS.map((item, idx) => ({
       id: generateId(),
       question: item.question,
       answer: item.answer,
@@ -649,7 +649,7 @@
     dom.cardStatusFront.textContent = isCardReviewed ? "Reviewed" : "Unreviewed";
     dom.cardStatusFront.classList.toggle("is-reviewed", isCardReviewed);
 
-    dom.flashcardCard.classList.toggle("is-flipped", state.isFlipped);
+    dom.learnloopCard.classList.toggle("is-flipped", state.isFlipped);
     dom.btnToggleAnswerLabel.textContent = state.isFlipped ? "Hide Answer" : "Show Answer";
 
     dom.btnPrev.disabled = state.currentIndex === 0;
@@ -760,7 +760,7 @@
         )
       : state.cards;
 
-    dom.flashcardsList.innerHTML = "";
+    dom.learnloopsList.innerHTML = "";
 
     if (total === 0) {
       dom.manageCountLabel.textContent = "Showing 0 LearnLoops";
@@ -855,7 +855,7 @@
       fragment.appendChild(item);
     });
 
-    dom.flashcardsList.appendChild(fragment);
+    dom.learnloopsList.appendChild(fragment);
   }
 
   function clearValidationErrors(qInput, aInput, qErr, aErr) {
@@ -899,7 +899,7 @@
     return { question, answer };
   }
 
-  function handleAddFlashcard(event) {
+  function handleAddLearnLoop(event) {
     event.preventDefault();
     const validated = validateFields(
       dom.addQuestionInput,
@@ -958,7 +958,7 @@
     dom.editModal.hidden = true;
   }
 
-  function handleEditFlashcard(event) {
+  function handleEditLearnLoop(event) {
     event.preventDefault();
     if (!state.editingId) return;
 
@@ -1115,8 +1115,8 @@
 
     // Learn Controls
     dom.btnToggleAnswer.addEventListener("click", toggleCardFlip);
-    dom.flashcardCard.addEventListener("click", toggleCardFlip);
-    dom.flashcardCard.addEventListener("keydown", (e) => {
+    dom.learnloopCard.addEventListener("click", toggleCardFlip);
+    dom.learnloopCard.addEventListener("keydown", (e) => {
       if (e.key === " " || e.key === "Enter") {
         e.preventDefault();
         toggleCardFlip();
@@ -1160,7 +1160,7 @@
         goToNextCard();
       } else if (
         e.key === " " &&
-        document.activeElement !== dom.flashcardCard &&
+        document.activeElement !== dom.learnloopCard &&
         document.activeElement !== dom.btnToggleAnswer
       ) {
         e.preventDefault();
@@ -1169,7 +1169,7 @@
     });
 
     // Manage Form & Search
-    dom.addForm.addEventListener("submit", handleAddFlashcard);
+    dom.addForm.addEventListener("submit", handleAddLearnLoop);
     dom.btnClearAddForm.addEventListener("click", () => {
       dom.addForm.reset();
       clearValidationErrors(
@@ -1212,7 +1212,7 @@
     dom.btnManageLoadSamples.addEventListener("click", loadSampleCards);
 
     // Edit Modal
-    dom.editForm.addEventListener("submit", handleEditFlashcard);
+    dom.editForm.addEventListener("submit", handleEditLearnLoop);
     dom.btnCloseEditModal.addEventListener("click", closeEditModal);
     dom.btnCancelEdit.addEventListener("click", closeEditModal);
     dom.editModal.addEventListener("click", (e) => {
