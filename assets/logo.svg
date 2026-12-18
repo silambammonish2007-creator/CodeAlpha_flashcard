@@ -1,6 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-  <rect x="6" y="10" width="24" height="24" rx="5" fill="#E4E4E7" />
-  <rect x="10" y="6" width="24" height="24" rx="5" fill="#27272A" />
-  <path d="M16 14.5H28M16 19.5H24" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
-  <circle cx="27.5" cy="22.5" r="2.5" fill="#D4D4D8" />
+  <defs>
+    <linearGradient id="ll-grad" x1="10" y1="6" x2="34" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+  </defs>
+  <rect x="5" y="10" width="24" height="24" rx="7" fill="#FBCFE8" />
+  <rect x="10" y="6" width="24" height="24" rx="7" fill="url(#ll-grad)" />
+  <path d="M16 14.5H28M16 19.5H23.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
+  <circle cx="27.5" cy="22.5" r="3" fill="#6EE7B7" />
 </svg>

@@ -1,64 +1,68 @@
 /* ==========================================================================
-   LearnLoop — Study & Quiz Application (White & Neutral Grey Theme)
+   LearnLoop — Study & Quiz Application (Soft Pink, Lavender & Mint Theme)
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  --bg-page: #f5f5f5;
+  --bg-page: #fbf7ff;
   --bg-surface: #ffffff;
-  --bg-subtle: #fafafa;
-  --bg-navbar: rgba(255, 255, 255, 0.92);
-  --bg-answer-face: #f4f4f5;
-  --bg-footer: rgba(255, 255, 255, 0.85);
-  --bg-glow-1: rgba(24, 24, 27, 0.03);
-  --bg-glow-2: rgba(113, 113, 122, 0.04);
+  --bg-subtle: #faf5ff;
+  --bg-navbar: rgba(255, 255, 255, 0.86);
+  --bg-answer-face: #effcf6;
+  --bg-footer: rgba(255, 255, 255, 0.78);
+  --bg-glow-1: rgba(244, 114, 182, 0.2);
+  --bg-glow-2: rgba(110, 231, 183, 0.22);
 
-  --text-primary: #18181b;
-  --text-secondary: #52525b;
-  --text-muted: #71717a;
+  --text-primary: #2e1f47;
+  --text-secondary: #5b4b75;
+  --text-muted: #7c6d96;
   --text-on-primary: #ffffff;
 
-  --primary: #27272a;
-  --primary-hover: #18181b;
-  --primary-soft: #f4f4f5;
-  --primary-border: #d4d4d8;
-  --primary-shadow: rgba(24, 24, 27, 0.16);
+  --primary: #8b5cf6;
+  --primary-hover: #7c3aed;
+  --primary-soft: #f3e8ff;
+  --primary-border: #ddd6fe;
+  --primary-shadow: rgba(139, 92, 246, 0.24);
 
-  --emerald: #16a34a;
-  --emerald-soft: #f0fdf4;
-  --emerald-border: #bbf7d0;
+  --pink: #db2777;
+  --pink-soft: #fce7f3;
+  --pink-border: #fbcfe8;
 
-  --amber: #d97706;
-  --amber-soft: #fffbeb;
+  --emerald: #059669;
+  --emerald-soft: #d1fae5;
+  --emerald-border: #a7f3d0;
 
-  --danger: #dc2626;
-  --danger-hover: #b91c1c;
-  --danger-soft: #fef2f2;
+  --amber: #db2777;
+  --amber-soft: #fce7f3;
 
-  --completion-bg: #f0fdf4;
-  --completion-border: #bbf7d0;
-  --completion-title: #166534;
-  --completion-text: #15803d;
+  --danger: #e11d48;
+  --danger-hover: #be123c;
+  --danger-soft: #ffe4e6;
 
-  --deck-gradient: linear-gradient(145deg, #27272a 0%, #3f3f46 100%);
+  --completion-bg: #ecfdf5;
+  --completion-border: #a7f3d0;
+  --completion-title: #047857;
+  --completion-text: #059669;
+
+  --deck-gradient: linear-gradient(135deg, #8b5cf6 0%, #c084fc 48%, #f472b6 100%);
   --deck-text: #ffffff;
 
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
+  --border: #ede9fe;
+  --border-strong: #ddd6fe;
 
-  --toast-bg: #18181b;
+  --toast-bg: #2e1f47;
   --toast-text: #ffffff;
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 10px 24px -6px rgba(0, 0, 0, 0.08), 0 4px 10px -4px rgba(0, 0, 0, 0.04);
-  --shadow-lg: 0 20px 40px -12px rgba(0, 0, 0, 0.14);
+  --shadow-xs: 0 2px 6px rgba(139, 92, 246, 0.06);
+  --shadow-sm: 0 6px 20px rgba(139, 92, 246, 0.08), 0 2px 6px rgba(244, 114, 182, 0.06);
+  --shadow-md: 0 14px 34px -6px rgba(139, 92, 246, 0.14), 0 6px 14px -4px rgba(244, 114, 182, 0.09);
+  --shadow-lg: 0 24px 48px -12px rgba(46, 31, 71, 0.18);
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
   --radius-pill: 999px;
 
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -92,8 +96,10 @@ body {
   color: var(--text-primary);
   background-color: var(--bg-page);
   background-image:
-    radial-gradient(circle at 14% 12%, var(--bg-glow-1), transparent 38%),
-    radial-gradient(circle at 86% 84%, var(--bg-glow-2), transparent 36%);
+    radial-gradient(circle at 10% 12%, var(--bg-glow-1), transparent 38%),
+    radial-gradient(circle at 88% 14%, rgba(167, 139, 250, 0.24), transparent 40%),
+    radial-gradient(circle at 82% 86%, var(--bg-glow-2), transparent 40%),
+    radial-gradient(circle at 18% 84%, rgba(251, 207, 232, 0.22), transparent 38%);
   line-height: 1.55;
   transition: background-color var(--transition-base), color var(--transition-base);
 }
@@ -255,6 +261,7 @@ textarea {
   height: 28px;
   border-radius: 50%;
   background-color: var(--primary);
+  background-image: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
   color: var(--text-on-primary);
   font-size: 0.78rem;
   font-weight: 700;
@@ -384,6 +391,7 @@ textarea {
   height: 66px;
   border-radius: 50%;
   background-color: var(--primary);
+  background-image: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
   color: var(--text-on-primary);
   font-size: 1.55rem;
   font-weight: 800;
@@ -600,13 +608,15 @@ textarea {
 
 .btn--primary {
   background-color: var(--primary);
+  background-image: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
   color: var(--text-on-primary);
-  box-shadow: 0 2px 8px var(--primary-shadow);
+  box-shadow: 0 4px 14px var(--primary-shadow);
 }
 
 .btn--primary:hover:not(:disabled) {
   background-color: var(--primary-hover);
-  box-shadow: 0 4px 14px var(--primary-shadow);
+  background-image: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+  box-shadow: 0 6px 18px var(--primary-shadow);
 }
 
 .btn--secondary {
@@ -684,10 +694,10 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px;
-  background-color: var(--primary-soft);
-  color: var(--primary);
-  border: 1px solid var(--primary-border);
+  padding: 6px 14px;
+  background-color: var(--pink-soft);
+  color: var(--pink);
+  border: 1px solid var(--pink-border);
   border-radius: var(--radius-pill);
   font-size: 0.8rem;
   font-weight: 600;
@@ -796,15 +806,15 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-md);
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
   flex-shrink: 0;
 }
 
 .stat-card__icon .icon {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
 }
 
 .stat-card__icon--primary {
@@ -894,7 +904,7 @@ textarea {
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #3f3f46 0%, #18181b 100%);
+  background: linear-gradient(90deg, #8b5cf6 0%, #f472b6 52%, #34d399 100%);
   border-radius: var(--radius-pill);
   transition: width 320ms cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -1457,8 +1467,8 @@ textarea {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background-color: rgba(24, 24, 27, 0.45);
-  backdrop-filter: blur(4px);
+  background-color: rgba(46, 31, 71, 0.38);
+  backdrop-filter: blur(6px);
 }
 
 .modal {

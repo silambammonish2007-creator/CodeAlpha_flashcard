@@ -4,8 +4,8 @@ A clean, responsive, student-focused Study & Quiz Web Application (**LearnLoop**
 
 ## Features
 
-- **White & Neutral Grey Design**
-  - Clean light grey (`#f5f5f5`), crisp white card (`#ffffff`), and graphite charcoal (`#27272a`) palette designed for distraction-free study sessions.
+- **Soft Pink, Lavender & Mint Design**
+  - Dreamy pastel lavender (`#8b5cf6`), soft pink (`#fce7f3` / `#ec4899`), and fresh mint (`#d1fae5` / `#059669`) palette with extra-rounded cards and friendly icons.
 - **Sign In Start Page & User Profile**
   - Starts on a dedicated **Sign In** / **Create Account** page with input validation, show/hide password toggle, **Demo Student** quick sign-in, and **Sign Out**.
   - Includes a **User Profile** section to view study stats, edit full name, set a study focus/goal and daily target, reset progress, or sign out.
