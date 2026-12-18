@@ -6,10 +6,10 @@ A clean, responsive, student-focused Study & Quiz Web Application (**LearnLoop**
 
 - **Soft Pink, Lavender & Mint Design**
   - Dreamy pastel lavender (`#8b5cf6`), soft pink (`#fce7f3` / `#ec4899`), and fresh mint (`#d1fae5` / `#059669`) palette with extra-rounded cards and friendly icons.
-- **Sign In Start Page & User Profile**
-  - Starts on a dedicated **Sign In** / **Create Account** page with input validation, show/hide password toggle, **Demo Student** quick sign-in, and **Sign Out**.
-  - Includes a **User Profile** section to view study stats, edit full name, set a study focus/goal and daily target, reset progress, or sign out.
-  - Stores separate LearnLoops, profiles, and learning progress per user in `LocalStorage`.
+- **Sign In Start Page & Modern EdTech Profile**
+  - Starts on a dedicated **Sign In** / **Create Account** page with input validation, show/hide password toggle, **Demo Student** quick sign-in, and **Logout**.
+  - Full **Student Profile** page featuring circular avatar upload/preview, profile completion indicator, 4 dynamic learning statistic cards, weekly activity bar chart, quiz performance donut & answer breakdown, 6 unlockable achievement badges, saved subject collections with **Continue Studying**, and account/notification preferences.
+  - Stores separate LearnLoops, profiles, analytics, and learning progress per user in `LocalStorage`.
 - **Dashboard Overview**
   - Displays Total LearnLoops, Cards Reviewed, Cards Remaining, and an animated Learning Progress bar.
   - Quick navigation to **Start Learning** or **Manage LearnLoops**, plus a **Reset Progress** option.

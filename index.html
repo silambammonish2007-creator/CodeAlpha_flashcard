@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LearnLoop — Smart Study &amp; Quiz App</title>
   <meta name="description" content="LearnLoop — Interactive Quiz Application to create, manage, and master study cards with active recall." />
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=6" />
-  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=7" />
+  <link rel="stylesheet" href="css/style.css?v=7" />
 </head>
 <body>
   <!-- ==================== SIGN IN START PAGE ==================== -->
   <section class="auth-page" id="auth-page" aria-labelledby="auth-page-title">
     <div class="auth-card">
       <div class="auth-card__brand">
-        <img src="assets/logo.svg?v=6" alt="" class="brand__logo" width="42" height="42" />
+        <img src="assets/logo.svg?v=7" alt="" class="brand__logo" width="42" height="42" />
         <div>
           <span class="brand__name">LearnLoop</span>
           <span class="brand__tag">Study Studio</span>
@@ -80,7 +80,7 @@
   <header class="navbar">
     <div class="container navbar__inner">
       <a href="#dashboard" class="brand" id="brand-home-link" aria-label="LearnLoop Home">
-        <img src="assets/logo.svg?v=6" alt="" class="brand__logo" width="34" height="34" />
+        <img src="assets/logo.svg?v=7" alt="" class="brand__logo" width="34" height="34" />
         <span class="brand__text">
           <span class="brand__name">LearnLoop</span>
           <span class="brand__tag">Study Studio</span>
@@ -152,7 +152,7 @@
       <div class="hero-card">
         <div class="hero-card__content">
           <div class="hero-badge">
-            <img src="assets/logo.svg?v=6" alt="" width="20" height="20" />
+            <img src="assets/logo.svg?v=7" alt="" width="20" height="20" />
             <span id="hero-account-badge">LearnLoop Quiz App</span>
           </div>
           <h1 id="dashboard-heading" class="hero-card__title">
@@ -523,105 +523,326 @@
     <section id="profile-section" class="view" aria-labelledby="profile-heading" hidden>
       <div class="section-header">
         <div>
-          <h1 id="profile-heading" class="section-title">User Profile</h1>
-          <p class="section-subtitle">View your learning summary, personalize your study profile, or manage your session.</p>
+          <h1 id="profile-heading" class="section-title">Student Profile</h1>
+          <p class="section-subtitle">Track your learning analytics, unlock achievements, and customize your study account.</p>
         </div>
-        <span class="deck-count-badge" id="profile-account-badge">Student Account</span>
+        <button type="button" class="btn btn--secondary btn--sm" id="btn-profile-edit-jump">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
+          <span>Edit Profile</span>
+        </button>
       </div>
 
-      <!-- Profile Header Summary Card -->
-      <div class="profile-summary-card">
+      <!-- 1. Profile Header Card -->
+      <div class="profile-hero-card">
         <div class="profile-identity">
-          <div class="profile-avatar-lg" id="profile-avatar-lg" aria-hidden="true">S</div>
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar-lg" id="profile-avatar-lg" aria-hidden="true">S</div>
+            <img id="profile-avatar-img" class="profile-avatar-img" alt="User profile photo" hidden />
+            <button type="button" class="profile-avatar-edit" id="btn-avatar-quick-upload" title="Change profile photo" aria-label="Change profile photo">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </button>
+            <input type="file" id="profile-avatar-input" accept="image/*" hidden />
+          </div>
+
           <div class="profile-identity__info">
+            <div class="profile-identity__badges">
+              <span class="profile-role-badge" id="profile-account-badge">Student Learner</span>
+              <span class="profile-joined-pill" id="profile-joined-meta">Member since today</span>
+            </div>
             <h2 class="profile-identity__name" id="profile-display-name">Student</h2>
             <p class="profile-identity__email" id="profile-display-email">student@learnloop.app</p>
-            <p class="profile-identity__meta" id="profile-joined-meta">Member since today</p>
+            <p class="profile-identity__bio" id="profile-goal-display">General Study &amp; Active Recall</p>
           </div>
         </div>
 
-        <div class="profile-mini-stats">
-          <div class="profile-mini-stat">
-            <span class="profile-mini-stat__label">LearnLoops</span>
-            <strong class="profile-mini-stat__value" id="profile-stat-total">0</strong>
+        <div class="profile-completion-box">
+          <div class="profile-completion-box__top">
+            <span class="profile-completion-box__label">Profile Completion</span>
+            <strong class="profile-completion-box__pct" id="profile-completion-percent">60%</strong>
           </div>
-          <div class="profile-mini-stat">
-            <span class="profile-mini-stat__label">Reviewed</span>
-            <strong class="profile-mini-stat__value" id="profile-stat-reviewed">0</strong>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" id="profile-completion-bar">
+            <div class="progress-fill" id="profile-completion-fill" style="width: 60%;"></div>
           </div>
-          <div class="profile-mini-stat">
-            <span class="profile-mini-stat__label">Mastery</span>
-            <strong class="profile-mini-stat__value" id="profile-stat-progress">0%</strong>
-          </div>
+          <p class="profile-completion-box__hint" id="profile-completion-hint">Add a profile photo to reach 100%</p>
         </div>
       </div>
 
-      <!-- Profile Edit & Account Grid -->
-      <div class="profile-grid">
-        <section class="card-panel" aria-labelledby="profile-edit-heading">
-          <h2 id="profile-edit-heading" class="panel-title">Personal Details</h2>
+      <!-- 2. Learning Statistics Dashboard (4 Cards) -->
+      <div class="profile-stats-grid" aria-label="Learning Statistics">
+        <article class="stat-card stat-card--interactive">
+          <div class="stat-card__icon stat-card__icon--primary" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="6" width="14" height="14" rx="4"></rect>
+              <path d="M8 3h10a3 3 0 0 1 3 3v10"></path>
+            </svg>
+          </div>
+          <div class="stat-card__body">
+            <strong class="stat-card__value" id="profile-stat-studied">0</strong>
+            <span class="stat-card__label">Flashcards Studied</span>
+          </div>
+        </article>
+
+        <article class="stat-card stat-card--interactive">
+          <div class="stat-card__icon stat-card__icon--emerald" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+              <path d="M4 22h16"></path>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+            </svg>
+          </div>
+          <div class="stat-card__body">
+            <strong class="stat-card__value" id="profile-stat-quizzes">0</strong>
+            <span class="stat-card__label">Quizzes Completed</span>
+          </div>
+        </article>
+
+        <article class="stat-card stat-card--interactive">
+          <div class="stat-card__icon stat-card__icon--pink" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+          <div class="stat-card__body">
+            <strong class="stat-card__value" id="profile-stat-accuracy">0%</strong>
+            <span class="stat-card__label">Overall Accuracy</span>
+          </div>
+        </article>
+
+        <article class="stat-card stat-card--interactive">
+          <div class="stat-card__icon stat-card__icon--mint-alt" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2c.5 4-3 6-3 10a4 4 0 0 0 8 0c0-2.5-1.5-4.5-2-6 1.5 1 3 2.5 3 5a6 6 0 1 1-12 0c0-3.5 3-6 6-9Z"></path>
+            </svg>
+          </div>
+          <div class="stat-card__body">
+            <strong class="stat-card__value" id="profile-stat-streak">0d</strong>
+            <span class="stat-card__label">Learning Streak</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- 3. Learning Analytics -->
+      <div class="profile-analytics-grid">
+        <section class="card-panel" aria-labelledby="weekly-chart-heading">
+          <div class="panel-header-inline">
+            <div>
+              <h2 id="weekly-chart-heading" class="panel-title">Weekly Learning Activity</h2>
+              <p class="panel-subtitle">Cards studied across the last 7 days</p>
+            </div>
+            <span class="analytics-pill" id="weekly-total-pill">0 this week</span>
+          </div>
+
+          <div class="weekly-chart" id="weekly-activity-chart" role="img" aria-label="Weekly learning activity bar chart"></div>
+        </section>
+
+        <section class="card-panel" aria-labelledby="quiz-perf-heading">
+          <div class="panel-header-inline">
+            <div>
+              <h2 id="quiz-perf-heading" class="panel-title">Quiz Performance &amp; Progress</h2>
+              <p class="panel-subtitle">Mastery, daily target, and answer breakdown</p>
+            </div>
+            <span class="analytics-pill analytics-pill--mint" id="profile-target-badge">10 / day</span>
+          </div>
+
+          <div class="performance-overview">
+            <div class="donut-wrap">
+              <svg class="donut-svg" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="donut-track" cx="60" cy="60" r="48"></circle>
+                <circle class="donut-fill" id="profile-donut-fill" cx="60" cy="60" r="48" stroke-dasharray="301.59" stroke-dashoffset="301.59"></circle>
+              </svg>
+              <div class="donut-center">
+                <strong id="profile-donut-pct">0%</strong>
+                <span>Mastered</span>
+              </div>
+            </div>
+
+            <div class="performance-bars">
+              <div class="perf-metric">
+                <div class="perf-metric__top">
+                  <span>Daily Study Progress</span>
+                  <strong id="profile-daily-progress-text">0 / 10</strong>
+                </div>
+                <div class="mini-bar-track">
+                  <div class="mini-bar-fill mini-bar-fill--lavender" id="profile-daily-bar" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="perf-metric">
+                <div class="perf-metric__top">
+                  <span>Overall Deck Progress</span>
+                  <strong id="profile-overall-progress-text">0%</strong>
+                </div>
+                <div class="mini-bar-track">
+                  <div class="mini-bar-fill mini-bar-fill--mint" id="profile-overall-bar" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="answer-breakdown">
+                <div class="answer-chip answer-chip--correct">
+                  <span class="answer-chip__dot"></span>
+                  <span>Reviewed / Correct: <strong id="profile-correct-count">0</strong></span>
+                </div>
+                <div class="answer-chip answer-chip--remaining">
+                  <span class="answer-chip__dot"></span>
+                  <span>Remaining / Practice: <strong id="profile-incorrect-count">0</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 4. Achievements & Badges -->
+      <section class="card-panel profile-section-block" aria-labelledby="achievements-heading">
+        <div class="panel-header-inline">
+          <div>
+            <h2 id="achievements-heading" class="panel-title">Achievements &amp; Badges</h2>
+            <p class="panel-subtitle">Unlock badges automatically as you study and complete decks</p>
+          </div>
+          <span class="analytics-pill" id="achievements-count-pill">0 / 6 Unlocked</span>
+        </div>
+        <div class="badges-grid" id="profile-badges-grid"></div>
+      </section>
+
+      <!-- 5. Saved Flashcard Collections -->
+      <section class="card-panel profile-section-block" aria-labelledby="collections-heading">
+        <div class="panel-header-inline">
+          <div>
+            <h2 id="collections-heading" class="panel-title">Saved Study Collections</h2>
+            <p class="panel-subtitle">Jump straight back into any subject collection</p>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-collections-manage">Manage All Cards</button>
+        </div>
+        <div class="collections-grid" id="profile-collections-grid"></div>
+      </section>
+
+      <!-- 6. Account Settings -->
+      <section class="card-panel profile-section-block" id="profile-settings-panel" aria-labelledby="profile-settings-heading">
+        <div class="panel-header-inline">
+          <div>
+            <h2 id="profile-settings-heading" class="panel-title">Account Settings</h2>
+            <p class="panel-subtitle">Update personal details, profile picture, preferences, or sign out</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <!-- Edit Personal Info & Picture -->
           <form id="profile-form" class="learnloop-form" novalidate>
-            <div class="form-group">
-              <label for="profile-name-input" class="form-label">Full Name</label>
-              <input type="text" id="profile-name-input" class="form-input" maxlength="60" placeholder="Enter your full name" />
-              <p class="form-error" id="profile-name-error" role="alert" hidden></p>
+            <div class="avatar-settings-row">
+              <div class="avatar-settings-preview" id="settings-avatar-preview">
+                <span id="settings-avatar-initials">S</span>
+                <img id="settings-avatar-img" alt="Preview" hidden />
+              </div>
+              <div class="avatar-settings-actions">
+                <button type="button" class="btn btn--secondary btn--sm" id="btn-upload-avatar">Upload Photo</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="btn-remove-avatar" hidden>Remove</button>
+                <span class="settings-hint">PNG or JPG, stored locally in your browser</span>
+              </div>
+            </div>
+
+            <div class="settings-fields-row">
+              <div class="form-group">
+                <label for="profile-name-input" class="form-label">Full Name</label>
+                <input type="text" id="profile-name-input" class="form-input" maxlength="60" placeholder="Enter your full name" />
+                <p class="form-error" id="profile-name-error" role="alert" hidden></p>
+              </div>
+
+              <div class="form-group">
+                <label for="profile-role-input" class="form-label">Learner Role</label>
+                <select id="profile-role-input" class="form-input">
+                  <option value="Student Learner">Student Learner</option>
+                  <option value="University Student">University Student</option>
+                  <option value="High School Student">High School Student</option>
+                  <option value="Self-Learner">Self-Learner</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="settings-fields-row">
+              <div class="form-group">
+                <label for="profile-email-input" class="form-label">Email Address</label>
+                <input type="email" id="profile-email-input" class="form-input" maxlength="100" />
+                <p class="form-error" id="profile-email-error" role="alert" hidden></p>
+              </div>
+
+              <div class="form-group">
+                <label for="profile-target-input" class="form-label">Daily Target (cards/day)</label>
+                <input type="number" id="profile-target-input" class="form-input" min="1" max="200" value="10" />
+                <p class="form-error" id="profile-target-error" role="alert" hidden></p>
+              </div>
             </div>
 
             <div class="form-group">
-              <label for="profile-email-input" class="form-label">Email Address</label>
-              <input type="email" id="profile-email-input" class="form-input" disabled />
-            </div>
-
-            <div class="form-group">
-              <label for="profile-goal-input" class="form-label">Study Focus / Goal</label>
+              <label for="profile-goal-input" class="form-label">Study Focus / Bio</label>
               <input type="text" id="profile-goal-input" class="form-input" maxlength="100" placeholder="e.g., Web Development &amp; Algorithms" />
             </div>
 
-            <div class="form-group">
-              <label for="profile-target-input" class="form-label">Daily Study Target (cards per day)</label>
-              <input type="number" id="profile-target-input" class="form-input" min="1" max="200" value="10" />
-              <p class="form-error" id="profile-target-error" role="alert" hidden></p>
-            </div>
-
             <div class="form-actions">
-              <button type="submit" class="btn btn--primary" id="btn-save-profile">Save Profile</button>
+              <button type="submit" class="btn btn--primary" id="btn-save-profile">Save Changes</button>
               <button type="button" class="btn btn--ghost" id="btn-reset-profile-form">Discard</button>
             </div>
           </form>
-        </section>
 
-        <section class="card-panel profile-account-panel" aria-labelledby="profile-account-heading">
-          <h2 id="profile-account-heading" class="panel-title">Study Goal &amp; Session</h2>
+          <!-- Preferences & Session Actions -->
+          <div class="settings-preferences">
+            <h3 class="settings-subheading">Account &amp; Notification Preferences</h3>
 
-          <div class="profile-goal-box">
-            <div class="profile-goal-box__top">
-              <span class="profile-goal-box__label">Current Focus</span>
-              <span class="profile-goal-box__target" id="profile-target-badge">10 cards / day</span>
+            <label class="toggle-row" for="pref-reminders">
+              <span>
+                <strong>Daily Study Reminders</strong>
+                <small>Highlight daily card target progress on profile</small>
+              </span>
+              <input type="checkbox" id="pref-reminders" class="toggle-input" checked />
+              <span class="toggle-slider" aria-hidden="true"></span>
+            </label>
+
+            <label class="toggle-row" for="pref-achievements">
+              <span>
+                <strong>Achievement Alerts</strong>
+                <small>Notify when new study badges unlock</small>
+              </span>
+              <input type="checkbox" id="pref-achievements" class="toggle-input" checked />
+              <span class="toggle-slider" aria-hidden="true"></span>
+            </label>
+
+            <label class="toggle-row" for="pref-hints">
+              <span>
+                <strong>Study Keyboard Hints</strong>
+                <small>Show flip &amp; arrow key shortcuts in study mode</small>
+              </span>
+              <input type="checkbox" id="pref-hints" class="toggle-input" checked />
+              <span class="toggle-slider" aria-hidden="true"></span>
+            </label>
+
+            <div class="settings-danger-zone">
+              <button type="button" class="btn btn--secondary btn--full" id="btn-profile-reset-progress">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                </svg>
+                <span>Reset Learning Progress</span>
+              </button>
+
+              <button type="button" class="btn btn--danger btn--full" id="btn-profile-signout">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                  <polyline points="16 17 21 12 16 7"></polyline>
+                  <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Logout</span>
+              </button>
             </div>
-            <p class="profile-goal-box__text" id="profile-goal-display">General Study &amp; Active Recall</p>
-            <p class="profile-goal-box__progress" id="profile-daily-progress-text">0 of 10 daily target reviewed</p>
           </div>
-
-          <div class="profile-account-actions">
-            <button type="button" class="btn btn--secondary btn--full" id="btn-profile-reset-progress">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-                <path d="M3 3v5h5"></path>
-              </svg>
-              <span>Reset Learning Progress</span>
-            </button>
-
-            <button type="button" class="btn btn--danger btn--full" id="btn-profile-signout">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                <polyline points="16 17 21 12 16 7"></polyline>
-                <line x1="21" y1="12" x2="9" y2="12"></line>
-              </svg>
-              <span>Sign Out</span>
-            </button>
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </section>
   </main>
 
@@ -687,6 +908,6 @@
   <!-- Toast Notifications -->
   <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="js/script.js?v=6"></script>
+  <script src="js/script.js?v=7"></script>
 </body>
 </html>
