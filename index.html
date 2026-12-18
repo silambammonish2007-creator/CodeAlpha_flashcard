@@ -5,15 +5,82 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LearnLoop — Smart Study &amp; Quiz App</title>
   <meta name="description" content="LearnLoop — Interactive Quiz Application to create, manage, and master study cards with active recall." />
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=4" />
-  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=5" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
 </head>
 <body>
+  <!-- ==================== SIGN IN START PAGE ==================== -->
+  <section class="auth-page" id="auth-page" aria-labelledby="auth-page-title">
+    <div class="auth-card">
+      <div class="auth-card__brand">
+        <img src="assets/logo.svg?v=5" alt="" class="brand__logo" width="42" height="42" />
+        <div>
+          <span class="brand__name">LearnLoop</span>
+          <span class="brand__tag">Study Studio</span>
+        </div>
+      </div>
+
+      <div class="auth-card__header">
+        <h1 id="auth-page-title" class="auth-card__title">Sign In to LearnLoop</h1>
+        <p class="auth-card__subtitle" id="auth-page-subtitle">Sign in to access your personal study deck, profile, and progress.</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <button type="button" class="auth-tab is-active" id="tab-signin" role="tab" aria-selected="true">Sign In</button>
+        <button type="button" class="auth-tab" id="tab-signup" role="tab" aria-selected="false">Create Account</button>
+      </div>
+
+      <form id="auth-form" class="learnloop-form" novalidate>
+        <div class="form-group" id="auth-name-group" hidden>
+          <label for="auth-name-input" class="form-label">Full Name</label>
+          <input type="text" id="auth-name-input" class="form-input" placeholder="e.g., Alex Morgan" autocomplete="name" maxlength="60" />
+          <p class="form-error" id="auth-name-error" role="alert" hidden></p>
+        </div>
+
+        <div class="form-group">
+          <label for="auth-email-input" class="form-label">Email Address</label>
+          <input type="email" id="auth-email-input" class="form-input" placeholder="you@example.com" autocomplete="email" maxlength="100" />
+          <p class="form-error" id="auth-email-error" role="alert" hidden></p>
+        </div>
+
+        <div class="form-group">
+          <label for="auth-password-input" class="form-label">Password</label>
+          <div class="password-field">
+            <input type="password" id="auth-password-input" class="form-input" placeholder="Enter your password" autocomplete="current-password" maxlength="80" />
+            <button type="button" class="password-toggle" id="btn-toggle-password" aria-label="Show password">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <p class="form-error" id="auth-password-error" role="alert" hidden></p>
+        </div>
+
+        <p class="form-error" id="auth-form-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn--primary btn--full btn--lg" id="btn-auth-submit">Sign In</button>
+      </form>
+
+      <div class="auth-divider"><span>or</span></div>
+
+      <button type="button" class="btn btn--secondary btn--full" id="btn-demo-signin">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Continue as Demo Student</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN APPLICATION SHELL ==================== -->
+  <div class="app-shell" id="app-shell" hidden>
   <!-- Top Navigation Bar -->
   <header class="navbar">
     <div class="container navbar__inner">
       <a href="#dashboard" class="brand" id="brand-home-link" aria-label="LearnLoop Home">
-        <img src="assets/logo.svg?v=4" alt="" class="brand__logo" width="34" height="34" />
+        <img src="assets/logo.svg?v=5" alt="" class="brand__logo" width="34" height="34" />
         <span class="brand__text">
           <span class="brand__name">LearnLoop</span>
           <span class="brand__tag">Study Studio</span>
@@ -46,22 +113,23 @@
           </svg>
           <span>Manage</span>
         </button>
+
+        <button type="button" class="nav__btn" data-view="profile">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Profile</span>
+        </button>
       </nav>
 
-      <!-- Sign In / User Account -->
+      <!-- User Account Pill -->
       <div class="navbar__actions">
-        <button type="button" class="btn btn--primary btn--sm" id="btn-open-signin">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
-            <polyline points="10 17 15 12 10 7"></polyline>
-            <line x1="15" y1="12" x2="3" y2="12"></line>
-          </svg>
-          <span>Sign In</span>
-        </button>
-
-        <div class="user-pill" id="user-pill" hidden>
-          <span class="user-pill__avatar" id="user-avatar" aria-hidden="true">S</span>
-          <span class="user-pill__name" id="user-display-name">Student</span>
+        <div class="user-pill" id="user-pill">
+          <button type="button" class="user-pill__profile-btn" id="btn-nav-profile" title="View profile">
+            <span class="user-pill__avatar" id="user-avatar" aria-hidden="true">S</span>
+            <span class="user-pill__name" id="user-display-name">Student</span>
+          </button>
           <button type="button" class="user-pill__signout" id="btn-signout" title="Sign out" aria-label="Sign out">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -81,7 +149,7 @@
       <div class="hero-card">
         <div class="hero-card__content">
           <div class="hero-badge">
-            <img src="assets/logo.svg?v=4" alt="" width="20" height="20" />
+            <img src="assets/logo.svg?v=5" alt="" width="20" height="20" />
             <span id="hero-account-badge">LearnLoop Quiz App</span>
           </div>
           <h1 id="dashboard-heading" class="hero-card__title">
@@ -104,13 +172,6 @@
                 <path d="M7 13h6"></path>
               </svg>
               <span>Manage LearnLoops</span>
-            </button>
-            <button type="button" class="btn btn--ghost btn--lg" id="btn-hero-signin">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-              <span>Sign In to Save Profile</span>
             </button>
           </div>
         </div>
@@ -453,6 +514,111 @@
         </div>
       </div>
     </section>
+
+    <!-- ==================== PROFILE VIEW ==================== -->
+    <section id="profile-section" class="view" aria-labelledby="profile-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h1 id="profile-heading" class="section-title">User Profile</h1>
+          <p class="section-subtitle">View your learning summary, personalize your study profile, or manage your session.</p>
+        </div>
+        <span class="deck-count-badge" id="profile-account-badge">Student Account</span>
+      </div>
+
+      <!-- Profile Header Summary Card -->
+      <div class="profile-summary-card">
+        <div class="profile-identity">
+          <div class="profile-avatar-lg" id="profile-avatar-lg" aria-hidden="true">S</div>
+          <div class="profile-identity__info">
+            <h2 class="profile-identity__name" id="profile-display-name">Student</h2>
+            <p class="profile-identity__email" id="profile-display-email">student@learnloop.app</p>
+            <p class="profile-identity__meta" id="profile-joined-meta">Member since today</p>
+          </div>
+        </div>
+
+        <div class="profile-mini-stats">
+          <div class="profile-mini-stat">
+            <span class="profile-mini-stat__label">LearnLoops</span>
+            <strong class="profile-mini-stat__value" id="profile-stat-total">0</strong>
+          </div>
+          <div class="profile-mini-stat">
+            <span class="profile-mini-stat__label">Reviewed</span>
+            <strong class="profile-mini-stat__value" id="profile-stat-reviewed">0</strong>
+          </div>
+          <div class="profile-mini-stat">
+            <span class="profile-mini-stat__label">Mastery</span>
+            <strong class="profile-mini-stat__value" id="profile-stat-progress">0%</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Edit & Account Grid -->
+      <div class="profile-grid">
+        <section class="card-panel" aria-labelledby="profile-edit-heading">
+          <h2 id="profile-edit-heading" class="panel-title">Personal Details</h2>
+          <form id="profile-form" class="learnloop-form" novalidate>
+            <div class="form-group">
+              <label for="profile-name-input" class="form-label">Full Name</label>
+              <input type="text" id="profile-name-input" class="form-input" maxlength="60" placeholder="Enter your full name" />
+              <p class="form-error" id="profile-name-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="profile-email-input" class="form-label">Email Address</label>
+              <input type="email" id="profile-email-input" class="form-input" disabled />
+            </div>
+
+            <div class="form-group">
+              <label for="profile-goal-input" class="form-label">Study Focus / Goal</label>
+              <input type="text" id="profile-goal-input" class="form-input" maxlength="100" placeholder="e.g., Web Development &amp; Algorithms" />
+            </div>
+
+            <div class="form-group">
+              <label for="profile-target-input" class="form-label">Daily Study Target (cards per day)</label>
+              <input type="number" id="profile-target-input" class="form-input" min="1" max="200" value="10" />
+              <p class="form-error" id="profile-target-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary" id="btn-save-profile">Save Profile</button>
+              <button type="button" class="btn btn--ghost" id="btn-reset-profile-form">Discard</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card-panel profile-account-panel" aria-labelledby="profile-account-heading">
+          <h2 id="profile-account-heading" class="panel-title">Study Goal &amp; Session</h2>
+
+          <div class="profile-goal-box">
+            <div class="profile-goal-box__top">
+              <span class="profile-goal-box__label">Current Focus</span>
+              <span class="profile-goal-box__target" id="profile-target-badge">10 cards / day</span>
+            </div>
+            <p class="profile-goal-box__text" id="profile-goal-display">General Study &amp; Active Recall</p>
+            <p class="profile-goal-box__progress" id="profile-daily-progress-text">0 of 10 daily target reviewed</p>
+          </div>
+
+          <div class="profile-account-actions">
+            <button type="button" class="btn btn--secondary btn--full" id="btn-profile-reset-progress">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span>Reset Learning Progress</span>
+            </button>
+
+            <button type="button" class="btn btn--danger btn--full" id="btn-profile-signout">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -461,71 +627,7 @@
       <span>Progress &amp; profile saved automatically in LocalStorage</span>
     </div>
   </footer>
-
-  <!-- Sign In / Create Account Modal -->
-  <div class="modal-backdrop" id="auth-modal" hidden>
-    <div class="modal modal--auth" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
-      <div class="modal__header">
-        <div>
-          <h2 id="auth-modal-title" class="modal__title">Sign In to LearnLoop</h2>
-          <p class="modal__subtitle" id="auth-modal-subtitle">Access your personal deck and track your progress.</p>
-        </div>
-        <button type="button" class="icon-btn" id="btn-close-auth-modal" aria-label="Close sign in modal">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
-        <button type="button" class="auth-tab is-active" id="tab-signin" role="tab" aria-selected="true">Sign In</button>
-        <button type="button" class="auth-tab" id="tab-signup" role="tab" aria-selected="false">Create Account</button>
-      </div>
-
-      <form id="auth-form" class="learnloop-form" novalidate>
-        <div class="form-group" id="auth-name-group" hidden>
-          <label for="auth-name-input" class="form-label">Full Name</label>
-          <input type="text" id="auth-name-input" class="form-input" placeholder="e.g., Alex Morgan" autocomplete="name" maxlength="60" />
-          <p class="form-error" id="auth-name-error" role="alert" hidden></p>
-        </div>
-
-        <div class="form-group">
-          <label for="auth-email-input" class="form-label">Email Address</label>
-          <input type="email" id="auth-email-input" class="form-input" placeholder="you@example.com" autocomplete="email" maxlength="100" />
-          <p class="form-error" id="auth-email-error" role="alert" hidden></p>
-        </div>
-
-        <div class="form-group">
-          <label for="auth-password-input" class="form-label">Password</label>
-          <div class="password-field">
-            <input type="password" id="auth-password-input" class="form-input" placeholder="Enter your password" autocomplete="current-password" maxlength="80" />
-            <button type="button" class="password-toggle" id="btn-toggle-password" aria-label="Show password">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-            </button>
-          </div>
-          <p class="form-error" id="auth-password-error" role="alert" hidden></p>
-        </div>
-
-        <p class="form-error" id="auth-form-error" role="alert" hidden></p>
-
-        <button type="submit" class="btn btn--primary btn--full" id="btn-auth-submit">Sign In</button>
-      </form>
-
-      <div class="auth-divider"><span>or</span></div>
-
-      <button type="button" class="btn btn--secondary btn--full" id="btn-demo-signin">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
-        <span>Continue as Demo Student</span>
-      </button>
-    </div>
-  </div>
+  </div><!-- /.app-shell -->
 
   <!-- Edit LearnLoop Modal -->
   <div class="modal-backdrop" id="edit-modal" hidden>
@@ -581,6 +683,6 @@
   <!-- Toast Notifications -->
   <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="js/script.js?v=4"></script>
+  <script src="js/script.js?v=5"></script>
 </body>
 </html>

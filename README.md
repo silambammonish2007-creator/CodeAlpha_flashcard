@@ -6,9 +6,10 @@ A clean, responsive, student-focused Study & Quiz Web Application (**LearnLoop**
 
 - **White & Neutral Grey Design**
   - Clean light grey (`#f5f5f5`), crisp white card (`#ffffff`), and graphite charcoal (`#27272a`) palette designed for distraction-free study sessions.
-- **Sign In & Personal Study Decks**
-  - Client-side **Sign In** and **Create Account** modal with input validation, show/hide password toggle, **Demo Student** quick sign-in, and **Sign Out**.
-  - Stores separate LearnLoops and learning progress per signed-in user in `LocalStorage` and personalizes the Dashboard greeting.
+- **Sign In Start Page & User Profile**
+  - Starts on a dedicated **Sign In** / **Create Account** page with input validation, show/hide password toggle, **Demo Student** quick sign-in, and **Sign Out**.
+  - Includes a **User Profile** section to view study stats, edit full name, set a study focus/goal and daily target, reset progress, or sign out.
+  - Stores separate LearnLoops, profiles, and learning progress per user in `LocalStorage`.
 - **Dashboard Overview**
   - Displays Total LearnLoops, Cards Reviewed, Cards Remaining, and an animated Learning Progress bar.
   - Quick navigation to **Start Learning** or **Manage LearnLoops**, plus a **Reset Progress** option.

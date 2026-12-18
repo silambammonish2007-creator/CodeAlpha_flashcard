@@ -223,11 +223,28 @@ textarea {
 .user-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 6px 4px 5px;
+  gap: 4px;
+  padding: 4px 6px 4px 4px;
   background-color: var(--bg-subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
+}
+
+.user-pill__profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px 2px 2px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  transition: background-color var(--transition-fast);
+}
+
+.user-pill__profile-btn:hover {
+  background-color: var(--primary-soft);
 }
 
 .user-pill__avatar {
@@ -276,6 +293,220 @@ textarea {
 .user-pill__signout:hover {
   background-color: var(--danger-soft);
   color: var(--danger);
+}
+
+/* ==========================================================================
+   Sign In Start Page & App Shell
+   ========================================================================== */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  animation: fadeSlideIn 220ms ease-out;
+}
+
+.auth-card__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.auth-card__brand > div {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.auth-card__header {
+  margin-bottom: 20px;
+}
+
+.auth-card__title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.auth-card__subtitle {
+  margin-top: 6px;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Profile View
+   ========================================================================== */
+.profile-summary-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 26px 28px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.profile-avatar-lg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: var(--text-on-primary);
+  font-size: 1.55rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.profile-identity__name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.profile-identity__email {
+  margin-top: 2px;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.profile-identity__meta {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.profile-mini-stats {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.profile-mini-stat {
+  min-width: 98px;
+  padding: 12px 16px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.profile-mini-stat__label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.profile-mini-stat__value {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.profile-account-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.profile-account-panel .panel-title {
+  margin-bottom: 0;
+}
+
+.profile-goal-box {
+  padding: 18px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.profile-goal-box__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.profile-goal-box__label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.profile-goal-box__target {
+  padding: 3px 10px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.profile-goal-box__text {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.profile-goal-box__progress {
+  margin-top: 8px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.profile-account-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 /* ==========================================================================
@@ -1459,7 +1690,8 @@ textarea {
     gap: 12px;
   }
 
-  .manage-layout {
+  .manage-layout,
+  .profile-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1487,8 +1719,31 @@ textarea {
   .nav__btn {
     flex: 1;
     justify-content: center;
-    padding: 8px 10px;
-    font-size: 0.85rem;
+    gap: 4px;
+    padding: 8px 6px;
+    font-size: 0.78rem;
+  }
+
+  .nav__btn .icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .auth-card {
+    padding: 24px 20px;
+  }
+
+  .profile-summary-card {
+    padding: 20px;
+  }
+
+  .profile-mini-stats {
+    width: 100%;
+  }
+
+  .profile-mini-stat {
+    flex: 1;
+    min-width: 80px;
   }
 
   .navbar__actions {

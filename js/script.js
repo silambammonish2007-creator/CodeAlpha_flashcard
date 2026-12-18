@@ -11,6 +11,7 @@
     REVIEWED: "learnloop_reviewed_v1",
     INITIALIZED: "learnloop_init_v1",
     USERS: "learnloop_users_v1",
+    PROFILES: "learnloop_profiles_v1",
     SESSION: "learnloop_session_v1",
   };
 
@@ -70,11 +71,15 @@
       dashboard: document.getElementById("dashboard-section"),
       learn: document.getElementById("learn-section"),
       manage: document.getElementById("manage-section"),
+      profile: document.getElementById("profile-section"),
     },
 
-    // Auth Navbar & Hero
-    btnOpenSignIn: document.getElementById("btn-open-signin"),
-    btnHeroSignIn: document.getElementById("btn-hero-signin"),
+    // Auth Start Page & App Shell
+    authPage: document.getElementById("auth-page"),
+    authPageTitle: document.getElementById("auth-page-title"),
+    authPageSubtitle: document.getElementById("auth-page-subtitle"),
+    appShell: document.getElementById("app-shell"),
+    btnNavProfile: document.getElementById("btn-nav-profile"),
     userPill: document.getElementById("user-pill"),
     userAvatar: document.getElementById("user-avatar"),
     userDisplayName: document.getElementById("user-display-name"),
@@ -135,11 +140,7 @@
     btnManageLoadSamples: document.getElementById("btn-manage-load-samples"),
     btnResetSearch: document.getElementById("btn-reset-search"),
 
-    // Auth Modal
-    authModal: document.getElementById("auth-modal"),
-    authModalTitle: document.getElementById("auth-modal-title"),
-    authModalSubtitle: document.getElementById("auth-modal-subtitle"),
-    btnCloseAuthModal: document.getElementById("btn-close-auth-modal"),
+    // Auth Form
     tabSignIn: document.getElementById("tab-signin"),
     tabSignUp: document.getElementById("tab-signup"),
     authForm: document.getElementById("auth-form"),
@@ -154,6 +155,29 @@
     btnTogglePassword: document.getElementById("btn-toggle-password"),
     btnAuthSubmit: document.getElementById("btn-auth-submit"),
     btnDemoSignIn: document.getElementById("btn-demo-signin"),
+
+    // Profile View
+    profileAccountBadge: document.getElementById("profile-account-badge"),
+    profileAvatarLg: document.getElementById("profile-avatar-lg"),
+    profileDisplayName: document.getElementById("profile-display-name"),
+    profileDisplayEmail: document.getElementById("profile-display-email"),
+    profileJoinedMeta: document.getElementById("profile-joined-meta"),
+    profileStatTotal: document.getElementById("profile-stat-total"),
+    profileStatReviewed: document.getElementById("profile-stat-reviewed"),
+    profileStatProgress: document.getElementById("profile-stat-progress"),
+    profileForm: document.getElementById("profile-form"),
+    profileNameInput: document.getElementById("profile-name-input"),
+    profileEmailInput: document.getElementById("profile-email-input"),
+    profileGoalInput: document.getElementById("profile-goal-input"),
+    profileTargetInput: document.getElementById("profile-target-input"),
+    profileNameError: document.getElementById("profile-name-error"),
+    profileTargetError: document.getElementById("profile-target-error"),
+    btnResetProfileForm: document.getElementById("btn-reset-profile-form"),
+    profileTargetBadge: document.getElementById("profile-target-badge"),
+    profileGoalDisplay: document.getElementById("profile-goal-display"),
+    profileDailyProgressText: document.getElementById("profile-daily-progress-text"),
+    btnProfileResetProgress: document.getElementById("btn-profile-reset-progress"),
+    btnProfileSignOut: document.getElementById("btn-profile-signout"),
 
     // Edit Modal
     editModal: document.getElementById("edit-modal"),
@@ -343,12 +367,64 @@
     }
   }
 
+  function getStoredProfiles() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.PROFILES);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function saveStoredProfiles(profiles) {
+    try {
+      localStorage.setItem(STORAGE_KEYS.PROFILES, JSON.stringify(profiles));
+    } catch (error) {
+      showToast("Unable to save profile to LocalStorage.", "warning");
+    }
+  }
+
+  function buildUserRecord(user) {
+    const email = user.email.toLowerCase();
+    const profiles = getStoredProfiles();
+    const saved = profiles[email] || {};
+    return {
+      name: saved.name || user.name,
+      email,
+      studyGoal: saved.studyGoal || user.studyGoal || "General Study & Active Recall",
+      dailyTarget: Number(saved.dailyTarget) >= 1 ? Number(saved.dailyTarget) : 10,
+      joinedAt: saved.joinedAt || user.joinedAt || Date.now(),
+      isDemo: Boolean(user.isDemo || saved.isDemo),
+    };
+  }
+
+  function persistUserProfile(user) {
+    const profiles = getStoredProfiles();
+    profiles[user.email.toLowerCase()] = {
+      name: user.name,
+      email: user.email.toLowerCase(),
+      studyGoal: user.studyGoal,
+      dailyTarget: user.dailyTarget,
+      joinedAt: user.joinedAt,
+      isDemo: user.isDemo,
+    };
+    saveStoredProfiles(profiles);
+
+    const users = getStoredUsers();
+    const idx = users.findIndex((u) => u.email.toLowerCase() === user.email.toLowerCase());
+    if (idx !== -1) {
+      users[idx].name = user.name;
+      saveStoredUsers(users);
+    }
+  }
+
   function loadSession() {
     try {
       const raw = localStorage.getItem(STORAGE_KEYS.SESSION);
       const parsed = raw ? JSON.parse(raw) : null;
       if (parsed && typeof parsed.email === "string" && typeof parsed.name === "string") {
-        state.currentUser = parsed;
+        state.currentUser = buildUserRecord(parsed);
       } else {
         state.currentUser = null;
       }
@@ -370,21 +446,42 @@
     }
   }
 
+  function getUserInitials(name) {
+    const parts = (name || "S").trim().split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) {
+      return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+    }
+    return (parts[0] || "S").charAt(0).toUpperCase();
+  }
+
+  function showAuthGate(mode = "signin") {
+    dom.appShell.hidden = true;
+    dom.authPage.hidden = false;
+    dom.authForm.reset();
+    dom.authPasswordInput.type = "password";
+    dom.btnTogglePassword.setAttribute("aria-label", "Show password");
+    setAuthMode(mode);
+    if (mode === "signup") {
+      dom.authNameInput.focus();
+    } else {
+      dom.authEmailInput.focus();
+    }
+  }
+
+  function showAppShell() {
+    dom.authPage.hidden = true;
+    dom.appShell.hidden = false;
+  }
+
   function renderAuthUI() {
     const user = state.currentUser;
     if (user) {
       const firstName = user.name.trim().split(/\s+/)[0] || user.name;
-      dom.btnOpenSignIn.hidden = true;
-      dom.btnHeroSignIn.hidden = true;
-      dom.userPill.hidden = false;
       dom.userDisplayName.textContent = firstName;
-      dom.userAvatar.textContent = firstName.charAt(0).toUpperCase();
+      dom.userAvatar.textContent = getUserInitials(user.name);
       dom.heroAccountBadge.textContent = `Signed in · ${user.email}`;
       dom.dashboardHeading.textContent = `Welcome back, ${firstName}!`;
     } else {
-      dom.btnOpenSignIn.hidden = false;
-      dom.btnHeroSignIn.hidden = false;
-      dom.userPill.hidden = true;
       dom.heroAccountBadge.textContent = "LearnLoop Quiz App";
       dom.dashboardHeading.textContent = "Welcome to LearnLoop";
     }
@@ -414,10 +511,10 @@
     dom.tabSignUp.setAttribute("aria-selected", String(isSignUp));
 
     dom.authNameGroup.hidden = !isSignUp;
-    dom.authModalTitle.textContent = isSignUp ? "Create Your Account" : "Sign In to LearnLoop";
-    dom.authModalSubtitle.textContent = isSignUp
-      ? "Save a personal study deck and track progress across sessions."
-      : "Access your personal deck and track your progress.";
+    dom.authPageTitle.textContent = isSignUp ? "Create Your Account" : "Sign In to LearnLoop";
+    dom.authPageSubtitle.textContent = isSignUp
+      ? "Create a personal profile, study deck, and track progress across sessions."
+      : "Sign in to access your personal study deck, profile, and progress.";
     dom.btnAuthSubmit.textContent = isSignUp ? "Create Account" : "Sign In";
     dom.authPasswordInput.setAttribute(
       "autocomplete",
@@ -426,36 +523,22 @@
     clearAuthErrors();
   }
 
-  function openAuthModal(mode = "signin") {
-    dom.authForm.reset();
-    dom.authPasswordInput.type = "password";
-    dom.btnTogglePassword.setAttribute("aria-label", "Show password");
-    setAuthMode(mode);
-    dom.authModal.hidden = false;
-    if (mode === "signup") {
-      dom.authNameInput.focus();
-    } else {
-      dom.authEmailInput.focus();
-    }
-  }
-
-  function closeAuthModal() {
-    dom.authModal.hidden = true;
-    clearAuthErrors();
-  }
-
   function isValidEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
 
-  function completeSignIn(user, message) {
-    saveSession({ name: user.name, email: user.email });
-    closeAuthModal();
+  function completeSignIn(rawUser, message) {
+    const fullUser = buildUserRecord(rawUser);
+    persistUserProfile(fullUser);
+    saveSession(fullUser);
+    showAppShell();
     loadDeckFromStorage();
     renderAuthUI();
     renderDashboard();
     renderManageView();
     renderLearnView();
+    renderProfileView();
+    switchView("dashboard");
     showToast(message, "success");
   }
 
@@ -506,7 +589,13 @@
         return;
       }
 
-      const newUser = { name, email, password };
+      const newUser = {
+        name,
+        email,
+        password,
+        joinedAt: Date.now(),
+        isDemo: false,
+      };
       users.push(newUser);
       saveStoredUsers(users);
       completeSignIn(newUser, `Account created! Welcome, ${name}.`);
@@ -517,30 +606,126 @@
       (u) => u.email.toLowerCase() === email && u.password === password
     );
     if (!matched) {
-      dom.authFormError.textContent = "Invalid email or password. Try creating an account or Demo Sign In.";
+      dom.authFormError.textContent =
+        "Invalid email or password. Try creating an account or Demo Sign In.";
       dom.authFormError.hidden = false;
       return;
     }
 
-    completeSignIn(matched, `Signed in as ${matched.name}.`);
+    completeSignIn(matched, `Signed in as ${buildUserRecord(matched).name}.`);
   }
 
   function handleDemoSignIn() {
     const demoUser = {
       name: "Alex Student",
       email: "alex.student@learnloop.app",
+      isDemo: true,
     };
-    completeSignIn(demoUser, "Signed in as Alex Student.");
+    const resolved = buildUserRecord(demoUser);
+    completeSignIn(resolved, `Signed in as ${resolved.name}.`);
   }
 
   function handleSignOut() {
     saveSession(null);
-    loadDeckFromStorage();
+    state.cards = [];
+    state.studyOrder = [];
+    state.reviewedIds = new Set();
     renderAuthUI();
-    renderDashboard();
-    renderManageView();
-    renderLearnView();
-    showToast("Signed out. Switched to Guest deck.", "info");
+    showAuthGate("signin");
+    showToast("Signed out.", "info");
+  }
+
+  /* ==========================================================================
+     User Profile Rendering & Editing
+     ========================================================================== */
+
+  function clearProfileErrors() {
+    dom.profileNameInput.classList.remove("is-invalid");
+    dom.profileTargetInput.classList.remove("is-invalid");
+    dom.profileNameError.textContent = "";
+    dom.profileNameError.hidden = true;
+    dom.profileTargetError.textContent = "";
+    dom.profileTargetError.hidden = true;
+  }
+
+  function renderProfileView() {
+    const user = state.currentUser;
+    if (!user) return;
+
+    syncReviewedWithCards();
+    const total = state.cards.length;
+    const reviewed = state.reviewedIds.size;
+    const percent = total > 0 ? Math.round((reviewed / total) * 100) : 0;
+
+    const joinedDate = new Date(user.joinedAt || Date.now()).toLocaleDateString(undefined, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+
+    dom.profileAccountBadge.textContent = user.isDemo ? "Demo Student" : "Student Account";
+    dom.profileAvatarLg.textContent = getUserInitials(user.name);
+    dom.profileDisplayName.textContent = user.name;
+    dom.profileDisplayEmail.textContent = user.email;
+    dom.profileJoinedMeta.textContent = `Member since ${joinedDate}`;
+
+    dom.profileStatTotal.textContent = String(total);
+    dom.profileStatReviewed.textContent = String(reviewed);
+    dom.profileStatProgress.textContent = `${percent}%`;
+
+    dom.profileNameInput.value = user.name;
+    dom.profileEmailInput.value = user.email;
+    dom.profileGoalInput.value = user.studyGoal || "";
+    dom.profileTargetInput.value = String(user.dailyTarget || 10);
+
+    dom.profileTargetBadge.textContent = `${user.dailyTarget || 10} cards / day`;
+    dom.profileGoalDisplay.textContent = user.studyGoal || "General Study & Active Recall";
+    dom.profileDailyProgressText.textContent = `${reviewed} of ${
+      user.dailyTarget || 10
+    } daily target reviewed`;
+
+    dom.btnProfileResetProgress.disabled = reviewed === 0;
+    clearProfileErrors();
+  }
+
+  function handleSaveProfile(event) {
+    event.preventDefault();
+    if (!state.currentUser) return;
+    clearProfileErrors();
+
+    const name = dom.profileNameInput.value.trim();
+    const studyGoal = dom.profileGoalInput.value.trim() || "General Study & Active Recall";
+    const targetVal = Number.parseInt(dom.profileTargetInput.value, 10);
+
+    let valid = true;
+    if (name.length < 2) {
+      dom.profileNameInput.classList.add("is-invalid");
+      dom.profileNameError.textContent = "Name must be at least 2 characters.";
+      dom.profileNameError.hidden = false;
+      valid = false;
+    }
+
+    if (!Number.isInteger(targetVal) || targetVal < 1 || targetVal > 200) {
+      dom.profileTargetInput.classList.add("is-invalid");
+      dom.profileTargetError.textContent = "Enter a daily target between 1 and 200.";
+      dom.profileTargetError.hidden = false;
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    const updatedUser = {
+      ...state.currentUser,
+      name,
+      studyGoal,
+      dailyTarget: targetVal,
+    };
+
+    persistUserProfile(updatedUser);
+    saveSession(updatedUser);
+    renderAuthUI();
+    renderProfileView();
+    showToast("Profile updated.", "success");
   }
 
   /* ==========================================================================
@@ -571,6 +756,8 @@
       renderLearnView();
     } else if (viewName === "manage") {
       renderManageView();
+    } else if (viewName === "profile") {
+      renderProfileView();
     } else {
       renderDashboard();
     }
@@ -1057,6 +1244,9 @@
         if (state.activeView === "manage") {
           renderManageView();
         }
+        if (state.activeView === "profile") {
+          renderProfileView();
+        }
         showToast("Learning progress has been reset.", "info");
       },
     });
@@ -1090,23 +1280,27 @@
       switchView("dashboard");
     });
 
-    // Auth Modal & Actions
-    dom.btnOpenSignIn.addEventListener("click", () => openAuthModal("signin"));
-    dom.btnHeroSignIn.addEventListener("click", () => openAuthModal("signin"));
-    dom.btnCloseAuthModal.addEventListener("click", closeAuthModal);
-    dom.authModal.addEventListener("click", (e) => {
-      if (e.target === dom.authModal) closeAuthModal();
-    });
+    // Auth Start Page & Profile Actions
     dom.tabSignIn.addEventListener("click", () => setAuthMode("signin"));
     dom.tabSignUp.addEventListener("click", () => setAuthMode("signup"));
     dom.authForm.addEventListener("submit", handleAuthSubmit);
     dom.btnDemoSignIn.addEventListener("click", handleDemoSignIn);
     dom.btnSignOut.addEventListener("click", handleSignOut);
+    dom.btnNavProfile.addEventListener("click", () => switchView("profile"));
     dom.btnTogglePassword.addEventListener("click", () => {
       const show = dom.authPasswordInput.type === "password";
       dom.authPasswordInput.type = show ? "text" : "password";
       dom.btnTogglePassword.setAttribute("aria-label", show ? "Hide password" : "Show password");
     });
+
+    // Profile Form & Actions
+    dom.profileForm.addEventListener("submit", handleSaveProfile);
+    dom.btnResetProfileForm.addEventListener("click", () => {
+      renderProfileView();
+      showToast("Changes discarded.", "info");
+    });
+    dom.btnProfileResetProgress.addEventListener("click", requestResetProgress);
+    dom.btnProfileSignOut.addEventListener("click", handleSignOut);
 
     // Dashboard CTAs
     dom.btnStartLearning.addEventListener("click", () => switchView("learn"));
@@ -1135,10 +1329,7 @@
 
     // Global keyboard navigation
     document.addEventListener("keydown", (e) => {
-      if (!dom.authModal.hidden) {
-        if (e.key === "Escape") closeAuthModal();
-        return;
-      }
+      if (!dom.authPage.hidden) return;
       if (!dom.editModal.hidden) {
         if (e.key === "Escape") closeEditModal();
         return;
@@ -1238,13 +1429,21 @@
 
   function init() {
     loadSession();
-    loadDeckFromStorage();
     bindEvents();
-    renderAuthUI();
-    renderDashboard();
-    renderManageView();
-    renderLearnView();
-    switchView("dashboard");
+
+    if (state.currentUser) {
+      showAppShell();
+      loadDeckFromStorage();
+      renderAuthUI();
+      renderDashboard();
+      renderManageView();
+      renderLearnView();
+      renderProfileView();
+      switchView("dashboard");
+    } else {
+      renderAuthUI();
+      showAuthGate("signin");
+    }
   }
 
   init();
