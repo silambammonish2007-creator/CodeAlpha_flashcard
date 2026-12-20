@@ -63,6 +63,7 @@
     reviewedIds: new Set(),
     currentIndex: 0,
     isFlipped: false,
+    canShowAnswer: false,
     activeView: "dashboard",
     searchQuery: "",
     editingId: null,
@@ -1155,6 +1156,7 @@
         state.studyOrder = cardsInGroup.map((c) => c.id);
         state.currentIndex = 0;
         state.isFlipped = false;
+        state.canShowAnswer = false;
         resetUserAnswerUI();
         switchView("learn");
         showToast(`Studying ${category} Deck.`, "info");
@@ -1504,6 +1506,7 @@
     dom.cardStatusFront.classList.toggle("is-reviewed", isCardReviewed);
 
     dom.learnloopCard.classList.toggle("is-flipped", state.isFlipped);
+    dom.btnToggleAnswer.hidden = !state.canShowAnswer;
     dom.btnToggleAnswerLabel.textContent = state.isFlipped ? "Hide Answer" : "Show Answer";
 
     dom.btnPrev.disabled = state.currentIndex === 0;
@@ -1621,16 +1624,19 @@
     const isCorrect = evaluateUserAnswer(userText, currentCard.answer);
     if (isCorrect) {
       state.analytics.correctChecks = (state.analytics.correctChecks || 0) + 1;
+      state.isFlipped = true;
+      state.canShowAnswer = false;
       dom.answerFeedback.textContent = `Correct! Answer: "${currentCard.answer}"`;
       dom.answerFeedback.className = "answer-feedback is-correct";
     } else {
       state.analytics.incorrectChecks = (state.analytics.incorrectChecks || 0) + 1;
-      dom.answerFeedback.textContent = `Wrong! Correct answer: "${currentCard.answer}"`;
+      state.isFlipped = false;
+      state.canShowAnswer = true;
+      dom.answerFeedback.textContent = "Wrong! Try again or click Show Answer.";
       dom.answerFeedback.className = "answer-feedback is-incorrect";
     }
     dom.answerFeedback.hidden = false;
 
-    state.isFlipped = true;
     markCardAsReviewed(currentCardId);
     saveAnalyticsToStorage();
     renderDashboard();
@@ -1639,6 +1645,7 @@
 
   function toggleCardFlip() {
     if (state.studyOrder.length === 0) return;
+    if (!state.canShowAnswer && !state.isFlipped) return;
 
     state.isFlipped = !state.isFlipped;
 
@@ -1654,6 +1661,7 @@
     if (state.currentIndex <= 0) return;
     state.currentIndex -= 1;
     state.isFlipped = false;
+    state.canShowAnswer = false;
     resetUserAnswerUI();
     renderLearnView();
   }
@@ -1662,6 +1670,7 @@
     if (state.currentIndex >= state.studyOrder.length - 1) return;
     state.currentIndex += 1;
     state.isFlipped = false;
+    state.canShowAnswer = false;
     resetUserAnswerUI();
     renderLearnView();
   }
@@ -1676,6 +1685,7 @@
     state.studyOrder = shuffled;
     state.currentIndex = 0;
     state.isFlipped = false;
+    state.canShowAnswer = false;
     resetUserAnswerUI();
     renderLearnView();
     showToast("LearnLoops shuffled.", "info");
@@ -1685,6 +1695,7 @@
     if (state.studyOrder.length === 0) return;
     state.currentIndex = 0;
     state.isFlipped = false;
+    state.canShowAnswer = false;
     state.reviewedIds.clear();
     state.analytics.completedSessionMarked = false;
     resetUserAnswerUI();
@@ -2032,7 +2043,9 @@
         state.reviewedIds.clear();
         state.currentIndex = 0;
         state.isFlipped = false;
+        state.canShowAnswer = false;
         state.analytics.completedSessionMarked = false;
+        resetUserAnswerUI();
         saveReviewedToStorage();
         saveAnalyticsToStorage();
         renderDashboard();
