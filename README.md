@@ -15,6 +15,7 @@ A clean, responsive, student-focused Study & Quiz Web Application (**LearnLoop**
   - Quick navigation to **Start Learning** or **Manage LearnLoops**, plus a **Reset Progress** option.
 - **Interactive Learning Mode**
   - Displays one LearnLoop card at a time with a smooth 3D card-flip animation (`Show Answer` / `Hide Answer`).
+  - Includes a **Your Answer** input with **Check Answer** validation so learners can type answers directly to each question, get instant feedback, and track accuracy on their Profile.
   - Tracks current position (`Card X of Y`) and disables `Previous` on the first card and `Next` on the last card.
   - Automatically hides the answer when moving to another card.
   - Includes **Shuffle**, **Restart**, keyboard shortcuts (`Space` to flip, `←`/`→` to navigate), and a completion banner once all cards are reviewed.

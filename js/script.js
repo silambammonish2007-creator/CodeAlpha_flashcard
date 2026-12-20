@@ -72,6 +72,8 @@
     analytics: {
       totalStudied: 0,
       quizzesCompleted: 0,
+      correctChecks: 0,
+      incorrectChecks: 0,
       dailyCounts: {},
       lastStudiedByCategory: {},
       completedSessionMarked: false,
@@ -131,6 +133,9 @@
     btnNext: document.getElementById("btn-next"),
     btnToggleAnswer: document.getElementById("btn-toggle-answer"),
     btnToggleAnswerLabel: document.getElementById("btn-toggle-answer-label"),
+    userAnswerForm: document.getElementById("user-answer-form"),
+    userAnswerInput: document.getElementById("user-answer-input"),
+    answerFeedback: document.getElementById("answer-feedback"),
     btnShuffle: document.getElementById("btn-shuffle"),
     btnRestart: document.getElementById("btn-restart"),
     btnCompleteRestart: document.getElementById("btn-complete-restart"),
@@ -339,6 +344,8 @@
         state.analytics = {
           totalStudied: Number(parsed.totalStudied) || 0,
           quizzesCompleted: Number(parsed.quizzesCompleted) || 0,
+          correctChecks: Number(parsed.correctChecks) || 0,
+          incorrectChecks: Number(parsed.incorrectChecks) || 0,
           dailyCounts:
             parsed.dailyCounts && typeof parsed.dailyCounts === "object"
               ? parsed.dailyCounts
@@ -843,6 +850,8 @@
     state.analytics = {
       totalStudied: 0,
       quizzesCompleted: 0,
+      correctChecks: 0,
+      incorrectChecks: 0,
       dailyCounts: {},
       lastStudiedByCategory: {},
       completedSessionMarked: false,
@@ -1146,6 +1155,7 @@
         state.studyOrder = cardsInGroup.map((c) => c.id);
         state.currentIndex = 0;
         state.isFlipped = false;
+        resetUserAnswerUI();
         switchView("learn");
         showToast(`Studying ${category} Deck.`, "info");
       });
@@ -1184,6 +1194,11 @@
 
     const totalStudied = Math.max(reviewed, state.analytics.totalStudied || 0);
     const quizzesCompleted = state.analytics.quizzesCompleted || 0;
+    const correctChecks = state.analytics.correctChecks || 0;
+    const incorrectChecks = state.analytics.incorrectChecks || 0;
+    const totalChecks = correctChecks + incorrectChecks;
+    const accuracyPct =
+      totalChecks > 0 ? Math.round((correctChecks / totalChecks) * 100) : masteryPct;
     const streak = computeLearningStreak();
     const activeDays = Object.values(state.analytics.dailyCounts || {}).filter((n) => n > 0).length;
     const todayStudied = Number((state.analytics.dailyCounts || {})[formatDateKey()]) || reviewed;
@@ -1213,7 +1228,7 @@
     // 4 Learning Stat Cards
     dom.profileStatStudied.textContent = String(totalStudied);
     dom.profileStatQuizzes.textContent = String(quizzesCompleted);
-    dom.profileStatAccuracy.textContent = `${masteryPct}%`;
+    dom.profileStatAccuracy.textContent = `${accuracyPct}%`;
     dom.profileStatStreak.textContent = `${streak}d`;
 
     // Donut & Performance Bars
@@ -1227,8 +1242,8 @@
     dom.profileDailyBar.style.width = `${dailyPct}%`;
     dom.profileOverallProgressText.textContent = `${masteryPct}%`;
     dom.profileOverallBar.style.width = `${masteryPct}%`;
-    dom.profileCorrectCount.textContent = String(reviewed);
-    dom.profileIncorrectCount.textContent = String(remaining);
+    dom.profileCorrectCount.textContent = String(totalChecks > 0 ? correctChecks : reviewed);
+    dom.profileIncorrectCount.textContent = String(totalChecks > 0 ? incorrectChecks : remaining);
 
     // Weekly Chart, Badges, Collections
     renderWeeklyChart();
@@ -1237,7 +1252,7 @@
       reviewed,
       totalStudied,
       quizzesCompleted,
-      accuracy: masteryPct,
+      accuracy: accuracyPct,
       streak,
       activeDays,
     });
@@ -1504,6 +1519,124 @@
     }
   }
 
+  function resetUserAnswerUI() {
+    if (!dom.userAnswerInput || !dom.answerFeedback) return;
+    dom.userAnswerInput.value = "";
+    dom.answerFeedback.textContent = "";
+    dom.answerFeedback.className = "answer-feedback";
+    dom.answerFeedback.hidden = true;
+  }
+
+  function normalizeAnswerForMatch(text) {
+    return (text || "")
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, " ")
+      .replace(/([^.])\.$/, "$1");
+  }
+
+  function stripToAlphaNumWords(text) {
+    return (text || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function evaluateUserAnswer(userText, officialAnswer) {
+    const uNorm = normalizeAnswerForMatch(userText);
+    const oNorm = normalizeAnswerForMatch(officialAnswer);
+    if (!uNorm) return false;
+    if (uNorm === oNorm) return true;
+
+    const uClean = stripToAlphaNumWords(uNorm);
+    const oClean = stripToAlphaNumWords(oNorm);
+    if (uClean && oClean && uClean === oClean) return true;
+
+    const stopWords = new Set([
+      "a", "an", "the", "is", "are", "it", "in", "of", "to", "for", "and",
+      "or", "that", "which", "used", "with", "one", "two", "from", "by", "on",
+    ]);
+    const officialKeywords = oClean
+      .split(" ")
+      .filter((w) => w.length >= 3 && !stopWords.has(w));
+    const userWords = new Set(
+      uClean.split(" ").filter((w) => w.length >= 2 && !stopWords.has(w))
+    );
+
+    if (officialKeywords.length >= 3 && userWords.size >= 2) {
+      const matched = officialKeywords.filter((kw) => userWords.has(kw)).length;
+      if (matched / officialKeywords.length >= 0.6) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  function markCardAsReviewed(cardId) {
+    if (!cardId || state.reviewedIds.has(cardId)) return;
+    state.reviewedIds.add(cardId);
+    saveReviewedToStorage();
+
+    const cardObj = getCardById(cardId);
+    const cat = (cardObj && cardObj.category) || "General Study";
+    const todayKey = formatDateKey();
+    state.analytics.totalStudied = (state.analytics.totalStudied || 0) + 1;
+    state.analytics.dailyCounts[todayKey] = (state.analytics.dailyCounts[todayKey] || 0) + 1;
+    state.analytics.lastStudiedByCategory[cat] = Date.now();
+
+    if (
+      state.cards.length > 0 &&
+      state.reviewedIds.size === state.cards.length &&
+      !state.analytics.completedSessionMarked
+    ) {
+      state.analytics.quizzesCompleted = (state.analytics.quizzesCompleted || 0) + 1;
+      state.analytics.completedSessionMarked = true;
+      if (state.currentUser?.preferences?.achievements !== false) {
+        showToast("Deck complete! Quiz recorded on your profile.", "success");
+      }
+    }
+    saveAnalyticsToStorage();
+    renderDashboard();
+  }
+
+  function handleCheckUserAnswer(event) {
+    event.preventDefault();
+    if (state.studyOrder.length === 0) return;
+
+    const currentCardId = state.studyOrder[state.currentIndex];
+    const currentCard = getCardById(currentCardId);
+    if (!currentCard) return;
+
+    const userText = dom.userAnswerInput.value.trim();
+    if (!userText) {
+      dom.answerFeedback.textContent = "Please enter your answer first.";
+      dom.answerFeedback.className = "answer-feedback is-warning";
+      dom.answerFeedback.hidden = false;
+      dom.userAnswerInput.focus();
+      return;
+    }
+
+    const isCorrect = evaluateUserAnswer(userText, currentCard.answer);
+    if (isCorrect) {
+      state.analytics.correctChecks = (state.analytics.correctChecks || 0) + 1;
+      dom.answerFeedback.textContent = `Correct! Great recall — "${currentCard.answer}"`;
+      dom.answerFeedback.className = "answer-feedback is-correct";
+    } else {
+      state.analytics.incorrectChecks = (state.analytics.incorrectChecks || 0) + 1;
+      dom.answerFeedback.textContent = `Not quite. Official answer: "${currentCard.answer}"`;
+      dom.answerFeedback.className = "answer-feedback is-incorrect";
+    }
+    dom.answerFeedback.hidden = false;
+
+    state.isFlipped = true;
+    markCardAsReviewed(currentCardId);
+    saveAnalyticsToStorage();
+    renderDashboard();
+    renderLearnView();
+  }
+
   function toggleCardFlip() {
     if (state.studyOrder.length === 0) return;
 
@@ -1511,31 +1644,7 @@
 
     if (state.isFlipped) {
       const currentCardId = state.studyOrder[state.currentIndex];
-      if (currentCardId && !state.reviewedIds.has(currentCardId)) {
-        state.reviewedIds.add(currentCardId);
-        saveReviewedToStorage();
-
-        const cardObj = getCardById(currentCardId);
-        const cat = (cardObj && cardObj.category) || "General Study";
-        const todayKey = formatDateKey();
-        state.analytics.totalStudied = (state.analytics.totalStudied || 0) + 1;
-        state.analytics.dailyCounts[todayKey] = (state.analytics.dailyCounts[todayKey] || 0) + 1;
-        state.analytics.lastStudiedByCategory[cat] = Date.now();
-
-        if (
-          state.cards.length > 0 &&
-          state.reviewedIds.size === state.cards.length &&
-          !state.analytics.completedSessionMarked
-        ) {
-          state.analytics.quizzesCompleted = (state.analytics.quizzesCompleted || 0) + 1;
-          state.analytics.completedSessionMarked = true;
-          if (state.currentUser?.preferences?.achievements !== false) {
-            showToast("Deck complete! Quiz recorded on your profile.", "success");
-          }
-        }
-        saveAnalyticsToStorage();
-        renderDashboard();
-      }
+      markCardAsReviewed(currentCardId);
     }
 
     renderLearnView();
@@ -1545,6 +1654,7 @@
     if (state.currentIndex <= 0) return;
     state.currentIndex -= 1;
     state.isFlipped = false;
+    resetUserAnswerUI();
     renderLearnView();
   }
 
@@ -1552,6 +1662,7 @@
     if (state.currentIndex >= state.studyOrder.length - 1) return;
     state.currentIndex += 1;
     state.isFlipped = false;
+    resetUserAnswerUI();
     renderLearnView();
   }
 
@@ -1565,6 +1676,7 @@
     state.studyOrder = shuffled;
     state.currentIndex = 0;
     state.isFlipped = false;
+    resetUserAnswerUI();
     renderLearnView();
     showToast("LearnLoops shuffled.", "info");
   }
@@ -1575,6 +1687,7 @@
     state.isFlipped = false;
     state.reviewedIds.clear();
     state.analytics.completedSessionMarked = false;
+    resetUserAnswerUI();
     saveReviewedToStorage();
     saveAnalyticsToStorage();
     renderDashboard();
@@ -2012,6 +2125,7 @@
     dom.btnResetProgress.addEventListener("click", requestResetProgress);
 
     // Learn Controls
+    dom.userAnswerForm.addEventListener("submit", handleCheckUserAnswer);
     dom.btnToggleAnswer.addEventListener("click", toggleCardFlip);
     dom.learnloopCard.addEventListener("click", toggleCardFlip);
     dom.learnloopCard.addEventListener("keydown", (e) => {
