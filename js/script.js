@@ -1621,11 +1621,11 @@
     const isCorrect = evaluateUserAnswer(userText, currentCard.answer);
     if (isCorrect) {
       state.analytics.correctChecks = (state.analytics.correctChecks || 0) + 1;
-      dom.answerFeedback.textContent = `Correct! Great recall — "${currentCard.answer}"`;
+      dom.answerFeedback.textContent = `Correct! Answer: "${currentCard.answer}"`;
       dom.answerFeedback.className = "answer-feedback is-correct";
     } else {
       state.analytics.incorrectChecks = (state.analytics.incorrectChecks || 0) + 1;
-      dom.answerFeedback.textContent = `Not quite. Official answer: "${currentCard.answer}"`;
+      dom.answerFeedback.textContent = `Wrong! Correct answer: "${currentCard.answer}"`;
       dom.answerFeedback.className = "answer-feedback is-incorrect";
     }
     dom.answerFeedback.hidden = false;
