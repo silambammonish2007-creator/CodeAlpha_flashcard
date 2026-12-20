@@ -10,6 +10,7 @@
     CARDS: "learnloop_cards_v1",
     REVIEWED: "learnloop_reviewed_v1",
     INITIALIZED: "learnloop_init_v1",
+    C_CPP_PACK: "learnloop_c_cpp_pack_v1",
     USERS: "learnloop_users_v1",
     PROFILES: "learnloop_profiles_v1",
     ANALYTICS: "learnloop_analytics_v1",
@@ -259,9 +260,16 @@
     return "fc_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
   }
 
+  function getStarterTemplates() {
+    const cppList = Array.isArray(window.LEARNLOOP_C_CPP_QUESTIONS)
+      ? window.LEARNLOOP_C_CPP_QUESTIONS
+      : [];
+    return [...SAMPLE_LEARNLOOPS, ...cppList];
+  }
+
   function createSampleRecords() {
     const now = Date.now();
-    return SAMPLE_LEARNLOOPS.map((item, idx) => ({
+    return getStarterTemplates().map((item, idx) => ({
       id: generateId(),
       category: item.category || "General Study",
       question: item.question,
@@ -269,6 +277,51 @@
       createdAt: now + idx,
       updatedAt: now + idx,
     }));
+  }
+
+  function ensureCppPackSeeded() {
+    const packKey = scopedKey(STORAGE_KEYS.C_CPP_PACK);
+    try {
+      if (localStorage.getItem(packKey) === "true") return;
+    } catch (error) {
+      return;
+    }
+
+    const cppList = Array.isArray(window.LEARNLOOP_C_CPP_QUESTIONS)
+      ? window.LEARNLOOP_C_CPP_QUESTIONS
+      : [];
+    if (cppList.length === 0) return;
+
+    const existingQuestions = new Set(
+      state.cards.map((c) => c.question.trim().toLowerCase())
+    );
+    const now = Date.now();
+    let added = 0;
+
+    cppList.forEach((item, idx) => {
+      const normalized = item.question.trim().toLowerCase();
+      if (!existingQuestions.has(normalized)) {
+        state.cards.push({
+          id: generateId(),
+          category: item.category || "C & C++",
+          question: item.question,
+          answer: item.answer,
+          createdAt: now + idx,
+          updatedAt: now + idx,
+        });
+        existingQuestions.add(normalized);
+        added += 1;
+      }
+    });
+
+    if (added > 0) {
+      saveCardsToStorage();
+    }
+    try {
+      localStorage.setItem(packKey, "true");
+    } catch (error) {
+      // Ignore storage write error
+    }
   }
 
   function formatDateKey(dateObj = new Date()) {
@@ -366,6 +419,11 @@
       state.reviewedIds = new Set();
       saveCardsToStorage();
       saveReviewedToStorage();
+      try {
+        localStorage.setItem(scopedKey(STORAGE_KEYS.C_CPP_PACK), "true");
+      } catch (error) {
+        // Ignore storage write error
+      }
     } else {
       try {
         const rawCards = localStorage.getItem(cardsKey);
@@ -401,6 +459,7 @@
       } catch (error) {
         state.reviewedIds = new Set();
       }
+      ensureCppPackSeeded();
     }
 
     state.studyOrder = state.cards.map((c) => c.id);
@@ -1558,7 +1617,8 @@
       ? state.cards.filter(
           (card) =>
             card.question.toLowerCase().includes(query) ||
-            card.answer.toLowerCase().includes(query)
+            card.answer.toLowerCase().includes(query) ||
+            (card.category && card.category.toLowerCase().includes(query))
         )
       : state.cards;
 
@@ -1600,6 +1660,13 @@
       indexLabel.className = "manage-card__index";
       indexLabel.textContent = `#${index + 1}`;
       meta.appendChild(indexLabel);
+
+      if (card.category) {
+        const catPill = document.createElement("span");
+        catPill.className = "card-status-badge";
+        catPill.textContent = card.category;
+        meta.appendChild(catPill);
+      }
 
       if (state.reviewedIds.has(card.id)) {
         const reviewedPill = document.createElement("span");

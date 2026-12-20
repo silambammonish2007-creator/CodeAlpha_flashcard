@@ -32,6 +32,7 @@ CodeAlpha_flashcard/
 ├── css/
 │   └── style.css
 ├── js/
+│   ├── c-cpp-questions.js
 │   └── script.js
 ├── assets/
 │   └── logo.svg
